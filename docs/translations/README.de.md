@@ -26,12 +26,12 @@
 
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
-  <strong>Letzte erfolgreiche Datenerfassung: 23. November 2026 um 19:43 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Offene%20Stellen-782-2563eb?style=for-the-badge" alt="Offene Stellen: 782" />
-  <img src="https://img.shields.io/badge/Praktika-402-16a34a?style=for-the-badge" alt="Praktika: 402" />
+  <strong>Letzte erfolgreiche Datenerfassung: 29. November 2026 um 15:05 UTC</strong><br>
+  <img src="https://img.shields.io/badge/Offene%20Stellen-783-2563eb?style=for-the-badge" alt="Offene Stellen: 783" />
+  <img src="https://img.shields.io/badge/Praktika-403-16a34a?style=for-the-badge" alt="Praktika: 403" />
   <img src="https://img.shields.io/badge/New%20Grad-380-9333ea?style=for-the-badge" alt="New-Grad-Stellen: 380" />
 </p>
-<!-- Public directory state v1 sha256: dc31c2dd8488d24295ec107823ba1dd2aff52866464fb87c9aaa2ae538b19342 -->
+<!-- Public directory state v1 sha256: 1c435409f7573ff2af38fb26d89e4a32029e0303b73377e9627fd35fb54ea410 -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Warum dieses Projekt?
@@ -57,8 +57,8 @@ Was als kleines Open-Source-Projekt begann, erreicht inzwischen Menschen in Euro
 ## Neueste Stellenangebote
 
 <!-- BEGIN OPPORTUNITIES -->
-**Offene Stellen:** 782 (Praktika: 402 · New Grad: 380)<br>
-**Letzte erfolgreiche Datenerfassung:** 23. November 2026 um 19:43 UTC
+**Offene Stellen:** 783 (Praktika: 403 · New Grad: 380)<br>
+**Letzte erfolgreiche Datenerfassung:** 29. November 2026 um 15:05 UTC
 
 Alle Stellenangebote findest du mit Such- und Filtermöglichkeiten unter **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
@@ -76,15 +76,15 @@ Alle Stellenangebote findest du mit Such- und Filtermöglichkeiten unter **[http
 
 ### Neueste Praktika
 
-5 von 402 offenen Praktika, nach dem Zeitpunkt der ersten Erfassung sortiert, neueste zuerst:
+5 von 403 offenen Praktika, nach dem Zeitpunkt der ersten Erfassung sortiert, neueste zuerst:
 
 | Unternehmen | Position | Standort | Anzeige |
 |---|---|---|---|
+| Bending Spoons | Security engineer intern | Warsaw, Mazowieckie, Poland | [Ansehen](<https://www.linkedin.com/jobs/view/4495397780>) |
 | Cambrex | Artificial Intelligence Intern | Paullo, Lombardy, Italy | [Ansehen](<https://www.linkedin.com/jobs/view/4491295675>) |
 | Schaeffler | Internship - Software Developer | Braşov, Braşov, Romania | [Ansehen](<https://www.linkedin.com/jobs/view/4490744329>) |
 | Analog Devices | Embedded Software Engineering Intern | Cluj-Napoca, Cluj, Romania | [Ansehen](<https://www.linkedin.com/jobs/view/4488925838>) |
 | Tencent | SRE Intern | Amsterdam, North Holland, Netherlands | [Ansehen](<https://www.linkedin.com/jobs/view/4482886283>) |
-| Blox Space | Software Engineer Intern | Turin, Piedmont, Italy | [Ansehen](<https://www.linkedin.com/jobs/view/4490039902>) |
 <!-- END OPPORTUNITIES -->
 
 Du vermisst ein passendes Angebot? [Schlage eine Stelle vor](https://github.com/simonesiega/european-tech-opportunities-2027/issues/new?template=add-position.yml). Vorschläge werden vor der Veröffentlichung geprüft.
