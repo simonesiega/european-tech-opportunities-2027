@@ -26,12 +26,12 @@
 
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
-  <strong>最近一次成功采集：2026 年 11 月 23 日 19:43（UTC）</strong><br>
-  <img src="https://img.shields.io/badge/%E5%9C%A8%E6%8B%9B%E8%81%8C%E4%BD%8D-782-2563eb?style=for-the-badge" alt="在招职位总数：782" />
-  <img src="https://img.shields.io/badge/%E5%AE%9E%E4%B9%A0%E5%B2%97%E4%BD%8D-402-16a34a?style=for-the-badge" alt="实习岗位：402" />
+  <strong>最近一次成功采集：2026 年 11 月 29 日 15:05（UTC）</strong><br>
+  <img src="https://img.shields.io/badge/%E5%9C%A8%E6%8B%9B%E8%81%8C%E4%BD%8D-783-2563eb?style=for-the-badge" alt="在招职位总数：783" />
+  <img src="https://img.shields.io/badge/%E5%AE%9E%E4%B9%A0%E5%B2%97%E4%BD%8D-403-16a34a?style=for-the-badge" alt="实习岗位：403" />
   <img src="https://img.shields.io/badge/%E5%BA%94%E5%B1%8A%E7%94%9F%E5%B2%97%E4%BD%8D-380-9333ea?style=for-the-badge" alt="应届生岗位：380" />
 </p>
-<!-- Public directory state v1 sha256: dc31c2dd8488d24295ec107823ba1dd2aff52866464fb87c9aaa2ae538b19342 -->
+<!-- Public directory state v1 sha256: 1c435409f7573ff2af38fb26d89e4a32029e0303b73377e9627fd35fb54ea410 -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## 为什么做这个项目？
@@ -57,8 +57,8 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 ## 最新机会
 
 <!-- BEGIN OPPORTUNITIES -->
-**在招职位：** 782（实习：402 · New Grad：380）<br>
-**最近一次成功采集：** 2026 年 11 月 23 日 19:43（UTC）
+**在招职位：** 783（实习：403 · New Grad：380）<br>
+**最近一次成功采集：** 2026 年 11 月 29 日 15:05（UTC）
 
 前往 **[https://techopportunities.eu/](https://techopportunities.eu/)** 浏览和筛选完整的职位目录。
 
@@ -76,15 +76,15 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 
 ### 最新实习岗位
 
-以下展示 402 个在招实习岗位中的 5 个，按首次记录时间从新到旧排序：
+以下展示 403 个在招实习岗位中的 5 个，按首次记录时间从新到旧排序：
 
 | 公司 | 职位名称 | 地点 | 原始公告 |
 |---|---|---|---|
+| Bending Spoons | Security engineer intern | Warsaw, Mazowieckie, Poland | [查看](<https://www.linkedin.com/jobs/view/4495397780>) |
 | Cambrex | Artificial Intelligence Intern | Paullo, Lombardy, Italy | [查看](<https://www.linkedin.com/jobs/view/4491295675>) |
 | Schaeffler | Internship - Software Developer | Braşov, Braşov, Romania | [查看](<https://www.linkedin.com/jobs/view/4490744329>) |
 | Analog Devices | Embedded Software Engineering Intern | Cluj-Napoca, Cluj, Romania | [查看](<https://www.linkedin.com/jobs/view/4488925838>) |
 | Tencent | SRE Intern | Amsterdam, North Holland, Netherlands | [查看](<https://www.linkedin.com/jobs/view/4482886283>) |
-| Blox Space | Software Engineer Intern | Turin, Piedmont, Italy | [查看](<https://www.linkedin.com/jobs/view/4490039902>) |
 <!-- END OPPORTUNITIES -->
 
 发现尚未收录的合适职位？欢迎 [推荐职位](https://github.com/simonesiega/european-tech-opportunities-2027/issues/new?template=add-position.yml)。提交的职位会在审核后发布。
