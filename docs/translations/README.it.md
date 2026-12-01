@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>Ultima raccolta completata con successo: 29 novembre 2026 alle 15:05 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Offerte%20attive-783-2563eb?style=for-the-badge" alt="Offerte attive: 783" />
-  <img src="https://img.shields.io/badge/Tirocini-403-16a34a?style=for-the-badge" alt="Tirocini: 403" />
-  <img src="https://img.shields.io/badge/New%20Grad-380-9333ea?style=for-the-badge" alt="Posizioni New Grad: 380" />
+  <img src="https://img.shields.io/badge/Offerte%20attive-758-2563eb?style=for-the-badge" alt="Offerte attive: 758" />
+  <img src="https://img.shields.io/badge/Tirocini-396-16a34a?style=for-the-badge" alt="Tirocini: 396" />
+  <img src="https://img.shields.io/badge/New%20Grad-362-9333ea?style=for-the-badge" alt="Posizioni New Grad: 362" />
 </p>
-<!-- Public directory state v1 sha256: 1c435409f7573ff2af38fb26d89e4a32029e0303b73377e9627fd35fb54ea410 -->
+<!-- Public directory state v1 sha256: 274cfd841966bc8c580dea5f337478bbb0b629c5f0f19ac64e1b5446ac5a04d1 -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Perché questo progetto?
@@ -57,14 +57,14 @@ Nato come piccolo progetto open source, European Tech Opportunities 2027 ha ragg
 ## Ultime opportunità
 
 <!-- BEGIN OPPORTUNITIES -->
-**Offerte aperte:** 783 (Tirocini: 403 · New Grad: 380)<br>
+**Offerte aperte:** 758 (Tirocini: 396 · New Grad: 362)<br>
 **Ultima raccolta completata con successo:** 29 novembre 2026 alle 15:05 UTC
 
 Consulta e filtra tutte le offerte su **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
 ### Ultime offerte New Grad
 
-5 offerte New Grad su 380 ancora aperte, ordinate dalla data di prima rilevazione più recente:
+5 offerte New Grad su 362 ancora aperte, ordinate dalla data di prima rilevazione più recente:
 
 | Azienda | Posizione | Località | Annuncio |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Consulta e filtra tutte le offerte su **[https://techopportunities.eu/](https://
 
 ### Ultimi tirocini
 
-5 tirocini su 403 ancora aperti, ordinati dalla data di prima rilevazione più recente:
+5 tirocini su 396 ancora aperti, ordinati dalla data di prima rilevazione più recente:
 
 | Azienda | Posizione | Località | Annuncio |
 |---|---|---|---|
