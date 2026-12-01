@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>Last successful collection: November 29, 2026 at 15:05 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Total%20opportunities-783-2563eb?style=for-the-badge" alt="Total opportunities: 783" />
-  <img src="https://img.shields.io/badge/Internships-403-16a34a?style=for-the-badge" alt="Internships: 403" />
-  <img src="https://img.shields.io/badge/New%20Grad-380-9333ea?style=for-the-badge" alt="New Grad opportunities: 380" />
+  <img src="https://img.shields.io/badge/Total%20opportunities-758-2563eb?style=for-the-badge" alt="Total opportunities: 758" />
+  <img src="https://img.shields.io/badge/Internships-396-16a34a?style=for-the-badge" alt="Internships: 396" />
+  <img src="https://img.shields.io/badge/New%20Grad-362-9333ea?style=for-the-badge" alt="New Grad opportunities: 362" />
 </p>
-<!-- Public directory state v1 sha256: 1c435409f7573ff2af38fb26d89e4a32029e0303b73377e9627fd35fb54ea410 -->
+<!-- Public directory state v1 sha256: 274cfd841966bc8c580dea5f337478bbb0b629c5f0f19ac64e1b5446ac5a04d1 -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Why this?
@@ -57,14 +57,14 @@ What started as a small open-source project has reached people across Europe and
 ## Latest opportunities
 
 <!-- BEGIN OPPORTUNITIES -->
-**Open opportunities:** 783 (Internships: 403 · New Grad: 380)<br>
+**Open opportunities:** 758 (Internships: 396 · New Grad: 362)<br>
 **Last successful collection:** November 29, 2026 at 15:05 UTC
 
 Browse and filter the complete directory at **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
 ### Latest New Grad opportunities
 
-Showing 5 of 380 open New Grad opportunities, newest first by first-seen time:
+Showing 5 of 362 open New Grad opportunities, newest first by first-seen time:
 
 | Company | Title | Location | Listing |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Showing 5 of 380 open New Grad opportunities, newest first by first-seen time:
 
 ### Latest internships
 
-Showing 5 of 403 open internships, newest first by first-seen time:
+Showing 5 of 396 open internships, newest first by first-seen time:
 
 | Company | Title | Location | Listing |
 |---|---|---|---|

@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>Dernière collecte réussie : 29 novembre 2026 à 15 h 05 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Offres%20actives-783-2563eb?style=for-the-badge" alt="Offres actives : 783" />
-  <img src="https://img.shields.io/badge/Stages-403-16a34a?style=for-the-badge" alt="Stages : 403" />
-  <img src="https://img.shields.io/badge/New%20Grad-380-9333ea?style=for-the-badge" alt="Offres New Grad : 380" />
+  <img src="https://img.shields.io/badge/Offres%20actives-758-2563eb?style=for-the-badge" alt="Offres actives : 758" />
+  <img src="https://img.shields.io/badge/Stages-396-16a34a?style=for-the-badge" alt="Stages : 396" />
+  <img src="https://img.shields.io/badge/New%20Grad-362-9333ea?style=for-the-badge" alt="Offres New Grad : 362" />
 </p>
-<!-- Public directory state v1 sha256: 1c435409f7573ff2af38fb26d89e4a32029e0303b73377e9627fd35fb54ea410 -->
+<!-- Public directory state v1 sha256: 274cfd841966bc8c580dea5f337478bbb0b629c5f0f19ac64e1b5446ac5a04d1 -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Pourquoi ce projet ?
@@ -57,14 +57,14 @@ Ce qui n’était au départ qu’un petit projet open source a trouvé son publ
 ## Dernières offres
 
 <!-- BEGIN OPPORTUNITIES -->
-**Offres actives :** 783 (Stages : 403 · New Grad : 380)<br>
+**Offres actives :** 758 (Stages : 396 · New Grad : 362)<br>
 **Dernière collecte réussie :** 29 novembre 2026 à 15 h 05 UTC
 
 Consultez et filtrez l’ensemble des offres sur **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
 ### Dernières offres New Grad
 
-5 offres parmi les 380 offres New Grad actives, classées par date de première observation, de la plus récente à la plus ancienne :
+5 offres parmi les 362 offres New Grad actives, classées par date de première observation, de la plus récente à la plus ancienne :
 
 | Entreprise | Intitulé du poste | Localisation | Annonce |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Consultez et filtrez l’ensemble des offres sur **[https://techopportunities.eu
 
 ### Derniers stages
 
-5 offres parmi les 403 stages actifs, classées par date de première observation, de la plus récente à la plus ancienne :
+5 offres parmi les 396 stages actifs, classées par date de première observation, de la plus récente à la plus ancienne :
 
 | Entreprise | Intitulé du poste | Localisation | Annonce |
 |---|---|---|---|
