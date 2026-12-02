@@ -52,7 +52,7 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 
 [Video ansehen](../assets/promo/european-tech-opportunities-2027.mp4) · [Transkript](../assets/promo/maintainers/VIDEO.md#timeline-and-descriptive-transcript) · [Statische Übersicht](../assets/promo/storyboard.webp)
 
-Was als kleines Open-Source-Projekt begann, erreicht inzwischen Menschen in Europa und darüber hinaus. Eine frühere Momentaufnahme der aggregierten Nutzungszahlen verzeichnete **über 39.000 Seitenaufrufe**, **über 8.400 Nutzer** und **über 15.400 Besuche aus mehr als 70 Ländern**. Das Projekt wurde über **mehr als 25 verschiedene Quellen** entdeckt, darunter Google, GitHub, ChatGPT, DuckDuckGo, Claude, Perplexity, Instagram, Telegram und Facebook.
+🌍 **Schon in Europa und darüber hinaus genutzt:** **über 50.000 Seitenaufrufe**, **über 10.000 Nutzer** und **über 20.000 Besuche aus mehr als 70 Ländern** in einer aggregierten Nutzungsstatistik. Das Projekt wurde über **mehr als 25 verschiedene Quellen** entdeckt, darunter Google, GitHub, ChatGPT, DuckDuckGo, Claude, Perplexity, Instagram, Telegram und Facebook.
 
 ## Neueste Stellenangebote
 
