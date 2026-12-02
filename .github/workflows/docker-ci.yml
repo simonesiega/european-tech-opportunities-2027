@@ -262,11 +262,12 @@ jobs:
 
           const baseUrl = "http://127.0.0.1:3000";
           const canonicalOrigin = "https://techopportunities.eu";
-          const [page, csv, json, metadata, schema, robots, sitemap] = await Promise.all([
+          const [page, csv, json, metadata, statusResponse, schema, robots, sitemap] = await Promise.all([
             fetch(baseUrl),
             fetch(`${baseUrl}/open-opportunities.csv`),
             fetch(`${baseUrl}/open-opportunities.json`),
             fetch(`${baseUrl}/dataset-metadata.json`),
+            fetch(`${baseUrl}/api/v1/status`),
             fetch(`${baseUrl}/schemas/opportunities-v1.schema.json`),
             fetch(`${baseUrl}/robots.txt`),
             fetch(`${baseUrl}/sitemap.xml`),
@@ -293,11 +294,12 @@ jobs:
           const hsts = page.headers.get("strict-transport-security") ?? "";
           const csvDisposition = csv.headers.get("content-disposition") ?? "";
           const jsonDisposition = json.headers.get("content-disposition") ?? "";
-          const [pageHtml, csvBytes, jsonBytes, metadataText, schemaBytes, robotsText, sitemapText] = await Promise.all([
+          const [pageHtml, csvBytes, jsonBytes, metadataText, datasetStatus, schemaBytes, robotsText, sitemapText] = await Promise.all([
             page.text(),
             csv.arrayBuffer(),
             json.arrayBuffer(),
             metadata.text(),
+            statusResponse.json(),
             schema.arrayBuffer(),
             robots.text(),
             sitemap.text(),
@@ -311,6 +313,16 @@ jobs:
             csv.ok &&
             json.ok &&
             metadata.ok &&
+            statusResponse.ok &&
+            statusResponse.headers.get("cache-control") === "no-store" &&
+            Object.keys(datasetStatus).sort().join(",") ===
+              "dataset_generated_at,dataset_sha256,last_successful_collection,opportunities,release" &&
+            datasetStatus.last_successful_collection === null &&
+            datasetStatus.opportunities === 0 &&
+            datasetStatus.release === "1-1" &&
+            datasetStatus.dataset_sha256 === sha256(jsonBytes) &&
+            new Date(datasetStatus.dataset_generated_at).toISOString() ===
+              new Date(datasetMetadata.generated_at).toISOString() &&
             schema.ok &&
             schema.headers.get("content-type")?.includes("application/schema+json") &&
             Buffer.from(schemaBytes).equals(readFileSync("/app/schemas/opportunities-v1.schema.json")) &&
