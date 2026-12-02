@@ -226,7 +226,14 @@ restore_state() {
     --database "$restored_database" \
     --manifest "$latest_manifest" \
     --expected-database-key "$database_key"
-  mv -f "$restored_database" "$CANONICAL_STATE_DATABASE"
+  # Transfer and verification can outlive preflight. Preserve late state, and
+  # claim the absent target atomically without following a newly created directory.
+  reject_sidecars
+  if ! ln -T -- "$restored_database" "$CANONICAL_STATE_DATABASE" 2>/dev/null; then
+    echo "Cannot promote restored canonical state without overwriting; preserve the target and recovery staging." >&2
+    return 1
+  fi
+  rm -- "$restored_database"
   echo "Restored canonical SQLite state from the restricted VPS snapshot account."
   set_output state_source "vps-snapshot"
 }
@@ -250,6 +257,9 @@ publish_state() {
     exit 1
   fi
 
+  # A DELETE-journal writer can change the main file without leaving sidecars.
+  local canonical_sha
+  canonical_sha=$(sha256sum -- "$CANONICAL_STATE_DATABASE" | cut -d ' ' -f 1)
   local status=1
 
   local publish_dir="$work_dir/publish"
@@ -364,7 +374,17 @@ PY
     echo "Cannot create canonical replacement staging; preserve local state and reconcile the published snapshot." >&2
     return 1
   fi
-  mv -f "$canonical_copy" "$CANONICAL_STATE_DATABASE"
+  # Storage I/O can outlive the preflight. Never detach a writer's late state.
+  if ! reject_sidecars; then
+    echo "Snapshot is already published; preserve local state and replacement staging for reconciliation." >&2
+    return 1
+  fi
+  if [[ ! -f "$CANONICAL_STATE_DATABASE" || -L "$CANONICAL_STATE_DATABASE" ]] \
+    || [[ "$(sha256sum -- "$CANONICAL_STATE_DATABASE" | cut -d ' ' -f 1)" != "$canonical_sha" ]]; then
+    echo "Canonical state changed during publication; preserve it and replacement staging and reconcile the published snapshot." >&2
+    return 1
+  fi
+  mv -fT -- "$canonical_copy" "$CANONICAL_STATE_DATABASE"
 
   cp "$verified_manifest" "$latest_manifest"
   echo "Published and restore-verified VPS snapshot: $database_key"

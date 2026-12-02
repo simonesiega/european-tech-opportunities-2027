@@ -325,10 +325,16 @@ def create_snapshot(
             json.dumps(manifest.to_dict(), ensure_ascii=True, indent=2, sort_keys=True) + "\n"
         )
         temporary_manifest.write_text(serialized, encoding="utf-8", newline="\n")
-        os.replace(temporary_snapshot, snapshot_path)
-        published_paths.append(snapshot_path)
-        os.replace(temporary_manifest, manifest_path)
-        published_paths.append(manifest_path)
+        # Linking a complete sibling file publishes atomically without replacing
+        # an output claimed after preflight. Cleanup removes the temporary links.
+        for temporary_path, output in zip(
+            temporary_paths, (snapshot_path, manifest_path), strict=True
+        ):
+            try:
+                os.link(temporary_path, output)
+            except FileExistsError as exc:
+                raise SnapshotError("snapshot outputs must not already exist") from exc
+            published_paths.append(output)
         return manifest
     except BaseException:
         # A failure before promotion must not remove files created by someone else.

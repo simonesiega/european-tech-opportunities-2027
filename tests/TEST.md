@@ -405,7 +405,7 @@ Sources: [unit/test_snapshots.py](unit/test_snapshots.py) and [unit/test_bootstr
 | `test_snapshot_manifest_rejects_unknown_fields` | Unapproved manifest metadata is rejected rather than silently trusted |
 | `test_snapshot_never_deletes_source_matching_old_staging_names` | A source named like a historical temporary file remains untouched |
 | `test_snapshot_preserves_other_operations_staging_files` | Another operation's temporary files are not owned by this snapshot |
-| `test_failed_snapshot_preserves_outputs_it_did_not_publish` | Failure after preflight cannot delete output claimed by another operation |
+| `test_snapshot_preserves_outputs_claimed_after_preflight` | Another operation's database or manifest survives both inspection failure and attempted promotion after a successful backup |
 | `test_partial_snapshot_promotion_cleans_only_owned_files` | Interrupted manifest promotion cleans this operation's files, never the source |
 | `test_snapshot_rejects_source_sidecar_outputs` | Neither database nor manifest output may overwrite source WAL/SHM/journal paths |
 | `test_snapshot_validates_manifest_limits_before_writing` | Boolean/fractional counts, oversized keys, and retention overflow fail before touching source/output |
@@ -437,12 +437,12 @@ Sources: [unit/test_activate_release.py](unit/test_activate_release.py), [unit/t
 | `test_preexisting_bootstrap_candidate_is_not_deleted` | An existing recovery candidate belongs to its prior operation |
 | `test_invalid_restored_candidate_stops_without_bootstrap` | Invalid restored state remains for diagnosis rather than triggering a legacy fallback |
 | `test_no_snapshot_and_no_local_state_must_pass_legacy_guard` | Failed SSH/legacy guards cannot authorize bootstrap |
-| `test_snapshot_store_preserves_a_mismatched_local_database` | Durable/local mismatch stops before downloading over unsnapshotted state |
+| `test_restore_preserves_state_claimed_before_or_during_transfer` | Real migrated SQLite passes snapshot/bootstrap validation; preexisting mismatch blocks database transfer, late files/directories/WAL/SHM/journals stop promotion and preserve verified staging, clean recovery succeeds, and credentials are removed |
 | `test_snapshot_store_rejects_sidecars_before_transfer` | Restore and publish both reject live sidecars without transfer or deletion |
 | `test_snapshot_absence_requires_successful_listing` | Only proven empty/missing stores permit absence; listing failures, malformed stores, missing pointers, and failed/empty manifest downloads stop |
 | `test_publication_preserves_preexisting_replacement_staging` | Files, directories, symlinks, dangling symlinks, and SQLite sidecars at final local replacement staging stop publication before transport and remain untouched with canonical and unrelated state |
 | `test_publication_reconciles_transport` | Immutable objects and the latest pointer resume after disconnects before, during, or after upload, after rename, and during download; reruns do not repeat completed writes, retries are bounded, and permission errors, conflicting bytes, or unexpected pointer changes fail closed |
-| `test_latest_requires_round_trip_validation` | The actual publication function advances latest only after round-trip verification and application statistics succeed; checksum/statistics failures stop without retries, and late local replacement files or POSIX named pipes remain untouched without blocking even after pointer promotion |
+| `test_latest_requires_round_trip_validation` | Latest advances only after round-trip verification and application statistics succeed, with each object promoted once. Same-size database edits, directory replacement, independent WAL/SHM/journal arrivals, and conflicting staging stop local replacement without discarding evidence, even after pointer promotion |
 
 ### Container build context
 

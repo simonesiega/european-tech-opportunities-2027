@@ -120,7 +120,19 @@ publication_file "$local_source" /state/final /state/final.upload-1-1 "$mutable"
 
 
 @pytest.mark.parametrize(
-    "gate", ["success", "checksum", "stats", "replacement", "replacement-fifo"]
+    "gate",
+    [
+        "success",
+        "checksum",
+        "stats",
+        "replacement",
+        "replacement-fifo",
+        "canonical-file",
+        "canonical-directory",
+        "-wal",
+        "-shm",
+        "-journal",
+    ],
 )
 def test_latest_requires_round_trip_validation(tmp_path: Path, gate: str) -> None:
     if gate == "replacement-fifo" and sys.platform == "win32":
@@ -129,6 +141,7 @@ def test_latest_requires_round_trip_validation(tmp_path: Path, gate: str) -> Non
     publish = store[
         store.index("publish_state() {") : store.rindex('if [[ "$operation" == "restore" ]]; then')
     ]
+    reject_sidecars = store[store.index("reject_sidecars() {") : store.index("raw_sftp() {")]
     work = tmp_path / "work"
     bundle = work / "publish"
     bundle.mkdir(parents=True)
@@ -146,16 +159,24 @@ CANONICAL_STATE_PREFIX=canonical-state
 VPS_BACKUP_REMOTE_ROOT=/state
 remote_latest=/state/canonical-state/latest.json
 latest_manifest="$work_dir/latest.json"
-reject_sidecars() {{ :; }}
+{reject_sidecars}
 set_output() {{ :; }}
 publication_directories() {{ :; }}
 publication_file() {{
-  echo "promote $2"
+  echo "$2" >> "$work_dir/promotions"
   if [[ "$2" == "$remote_latest" ]]; then
     if [[ "{gate}" == replacement ]]; then
       printf '%s' 'preserve late staging' >"${{CANONICAL_STATE_DATABASE}}.snapshot-copy"
     elif [[ "{gate}" == replacement-fifo ]]; then
       mkfifo "${{CANONICAL_STATE_DATABASE}}.snapshot-copy"
+    elif [[ "{gate}" == canonical-file ]]; then
+      printf '%s' 'modified!' >"$CANONICAL_STATE_DATABASE"
+    elif [[ "{gate}" == canonical-directory ]]; then
+      mv -- "$CANONICAL_STATE_DATABASE" "${{CANONICAL_STATE_DATABASE}}.previous"
+      mkdir -- "$CANONICAL_STATE_DATABASE"
+      printf '%s' 'preserve late directory' >"$CANONICAL_STATE_DATABASE/evidence"
+    elif [[ "{gate}" == -* ]]; then
+      printf '%s' 'preserve late SQLite state' >"${{CANONICAL_STATE_DATABASE}}{gate}"
     fi
   fi
 }}
@@ -192,8 +213,10 @@ publish_state
     )
     if not bash.exists():
         pytest.skip("Bash is unavailable")
+    script_path = tmp_path / "publish.sh"
+    script_path.write_text(script, encoding="utf-8", newline="\n")
     result = subprocess.run(
-        [str(bash), "-c", script],
+        [str(bash), script_path.as_posix()],
         cwd=tmp_path,
         env=offline_shell_environment(tmp_path),
         capture_output=True,
@@ -202,17 +225,30 @@ publish_state
     )
     assert not (tmp_path / "blocked-network.log").exists(), result.stderr
     assert (result.returncode == 0) == (gate == "success"), result.stderr
-    assert ("promote /state/canonical-state/latest.json" in result.stdout) == (
-        gate in {"success", "replacement", "replacement-fifo"}
-    )
-    assert database.read_text() == "synthetic"
+    expected_promotions = [
+        "/state/canonical-state/snapshots/test-run-1-attempt-1.db",
+        "/state/canonical-state/snapshots/test-run-1-attempt-1.manifest.json",
+    ]
+    if gate not in {"checksum", "stats"}:
+        expected_promotions.append("/state/canonical-state/latest.json")
+    assert (work / "promotions").read_text().splitlines() == expected_promotions
+    if gate == "canonical-directory":
+        assert (database / "evidence").read_text() == "preserve late directory"
+        assert list(database.iterdir()) == [database / "evidence"]
+        assert Path(f"{database}.previous").read_text() == "synthetic"
+    else:
+        assert database.read_text() == ("modified!" if gate == "canonical-file" else "synthetic")
     staging = Path(f"{database}.snapshot-copy")
-    if gate == "replacement":
+    if gate.startswith("canonical-"):
+        assert staging.read_text() == "synthetic"
+    elif gate == "replacement":
         assert staging.read_text() == "preserve late staging"
     elif gate == "replacement-fifo":
         assert staging.is_fifo()
+    elif gate.startswith("-"):
+        assert Path(f"{database}{gate}").read_text() == "preserve late SQLite state"
+        assert staging.read_text() == "synthetic"
     else:
         assert not staging.exists()
     if gate.startswith("replacement"):
         assert "Cannot create canonical replacement staging" in result.stderr
-    assert "retry" not in result.stderr
