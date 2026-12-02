@@ -6,6 +6,19 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    groups:
+      react-runtime:
+        applies-to: version-updates
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+      next-framework:
+        applies-to: version-updates
+        patterns:
+          - next
+          - eslint-config-next
   - package-ecosystem: uv
     directory: /
     schedule:
@@ -18,6 +31,12 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    groups:
+      codeql:
+        applies-to: version-updates
+        patterns:
+          - github/codeql-action
+          - github/codeql-action/*
   - package-ecosystem: docker
     directory: /
     schedule:

@@ -459,7 +459,7 @@ Sources: [unit/test_readme_validation_workflow.py](unit/test_readme_validation_w
 | Test | Behavior protected |
 |---|---|
 | `test_python_ci_checks_lockfile_before_code_validation` | Frozen installs cannot silently hide a stale Python lockfile from CI |
-| `test_dependabot_uses_bun_for_the_site_lockfile` | Exactly one website update entry uses Bun with the existing Bun lockfile and no competing package-manager lockfiles |
+| `test_dependabot_uses_bun_and_groups_coupled_toolchains` | One website update entry owns the Bun lockfile; first-match version-update grouping keeps React/React DOM and their types, Next.js/ESLint, and CodeQL components together, respecting exclusions and dependency types |
 | `test_site_ci_pins_browser_runner_and_keeps_required_gates` | Explicit Ubuntu 24.04, one mandatory system-dependency install without inner timeouts/retries, then bounded browser downloads; frozen installation, full site checks, and Lighthouse remain mandatory |
 | `test_site_browser_install_retries_are_bounded_and_fail_closed` | Actual browser-only workflow shell with fake installers accepts immediate/eventual success, bounds retries, termination grace and backoffs, and fails after persistent errors, timeouts, or forced termination without network access |
 | `test_dependency_review_preserves_real_action_and_pull_request_validation` | Dependency review retains read-only permissions, the official action pinned to a full commit SHA without freezing its release, mandatory dispatch input, correct comparison refs, and unsuppressed high-severity failure |

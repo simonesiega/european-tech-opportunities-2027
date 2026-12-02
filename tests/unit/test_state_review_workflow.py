@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 from datetime import UTC, datetime, timedelta
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 import pytest
@@ -41,7 +43,7 @@ def test_python_ci_checks_lockfile_before_code_validation() -> None:
     assert commands.index("uv lock --check") < commands.index("uv run ruff format --check .")
 
 
-def test_dependabot_uses_bun_for_the_site_lockfile() -> None:
+def test_dependabot_uses_bun_and_groups_coupled_toolchains() -> None:
     root = WORKFLOWS.parents[1]
     document = yaml.safe_load((root / ".github" / "dependabot.yml").read_text(encoding="utf-8"))
     site_updates = [update for update in document["updates"] if update["directory"] == "/site"]
@@ -50,6 +52,46 @@ def test_dependabot_uses_bun_for_the_site_lockfile() -> None:
     assert (root / "site" / "bun.lock").is_file()
     for filename in ("package-lock.json", "yarn.lock", "pnpm-lock.yaml"):
         assert not (root / "site" / filename).exists()
+
+    actions = next(
+        update for update in document["updates"] if update["package-ecosystem"] == "github-actions"
+    )
+    site_manifest = json.loads((root / "site" / "package.json").read_text(encoding="utf-8"))
+    for update, packages in (
+        (site_updates[0], ("react", "react-dom", "@types/react", "@types/react-dom")),
+        (site_updates[0], ("next", "eslint-config-next")),
+        (
+            actions,
+            (
+                "github/codeql-action/init",
+                "github/codeql-action/analyze",
+                "github/codeql-action/upload-sarif",
+            ),
+        ),
+    ):
+        memberships: set[str | None] = set()
+        for package in packages:
+            dependency_type = (
+                "development" if package in site_manifest["devDependencies"] else "production"
+            )
+            # Dependabot assigns a dependency to its first matching group.
+            membership = next(
+                (
+                    name
+                    for name, group in update.get("groups", {}).items()
+                    if group.get("applies-to", "version-updates") == "version-updates"
+                    and group.get("dependency-type", dependency_type) == dependency_type
+                    and any(fnmatchcase(package, pattern) for pattern in group["patterns"])
+                    and not any(
+                        fnmatchcase(package, pattern)
+                        for pattern in group.get("exclude-patterns", [])
+                    )
+                ),
+                None,
+            )
+            memberships.add(membership)
+        assert None not in memberships, packages
+        assert len(memberships) == 1, packages
 
 
 def test_site_ci_pins_browser_runner_and_keeps_required_gates() -> None:
