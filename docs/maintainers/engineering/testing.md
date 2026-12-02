@@ -150,7 +150,7 @@ CodeQL, Gitleaks, Dependency Review and Scorecard have distinct roles in [Automa
 
 The consumer tests use timeout-limited Node subprocesses, with memory limits for oversized-input cases. Keep using installed Chromium through `CHROME_PATH`: LHCI's optional `puppeteerScript` discovery assumes the older synchronous `executablePath` API and needs review before enabling it. If old installation artifacts leave `extract-zip` resolvable, recreate only `site/node_modules` with a frozen install; the regression deliberately detects that residue.
 
-The nested minimatch override uses Bun lockfile format 3. Use pinned Bun `1.4.3` or the Dockerfile's `1.4.4`, not an older version that cannot read it.
+The nested minimatch override uses Bun lockfile format 3. Use pinned Bun `1.4.3` or the Dockerfile's `1.4.5`, not an older version that cannot read it.
 
 ### Benchmarks
 
