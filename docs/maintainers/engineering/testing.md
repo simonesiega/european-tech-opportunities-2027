@@ -139,14 +139,14 @@ CodeQL, Gitleaks, Dependency Review and Scorecard have distinct roles in [Automa
 
 | Dependency | Pin and reason | Compatibility and regression boundary |
 |---|---|---|
-| `brace-expansion`, `tmp`, `uuid` | Patched versions support older tooling | Preserve `uuid`'s CommonJS API |
+| `brace-expansion`, `tmp`, `uuid` | Patched versions support older tooling; minimatch 11 receives scoped `brace-expansion` `5.0.12`, while legacy consumers retain `1.1.21` | Preserve both brace-expansion APIs and `uuid`'s CommonJS API |
 | `basic-ftp` | `6.2.4`; fixes [pathological Unix listings](https://github.com/advisories/GHSA-c475-qrg2-pj4r), [inherited MLSD fact names](https://github.com/advisories/GHSA-5pm8-86m8-9m6r), and [uncaught control-character errors](https://github.com/advisories/GHSA-r4jh-29pc-gfqr) | Preserve `get-uri`'s CommonJS client API, bound malformed listings, parse `__proto__` facts without crashing or FTP access, and retain v6's rejection of separate transfer hosts |
 | `puppeteer-core` | `25.14.0`; removes `extract-zip`, affected by unpatched symlink traversal ([GHSA-jmr9-qjv8-65gv](https://github.com/advisories/GHSA-jmr9-qjv8-65gv), [GHSA-7pqw-9j4j-h8q3](https://github.com/advisories/GHSA-7pqw-9j4j-h8q3)) | Lighthouse's ESM and LHCI's CommonJS loaders must resolve the same working API without the extractor |
 | Zod | `4.6.7`; [oversized collection validation before 4.6.6](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5) | Actual React Hooks and browser-protocol consumers reject oversized arrays before visiting elements; valid arrays still parse |
 | `ip-address` | `10.7.4`; [malformed IPv6 denial of service](https://github.com/advisories/GHSA-rxp7-6hxx-x8q5) | Preserve SOCKS's exact IPv6 byte API and bound malformed zone parsing without network access |
 | `body-parser` | `1.20.9`; [crash on compressed requests with trailing bytes](https://github.com/advisories/GHSA-27r3-jxmh-p828) | Keep Express on the compatible 1.x API, not 2.x |
 | `fast-uri`, `qs` | `3.1.9`, `6.16.1`; URI normalization and comma-array serialization fixes | Exercise actual Ajv and body-parser consumers with safe and malformed inputs |
-| `minimatch` | `11.0.1`; [pattern preprocessing denial of service](https://github.com/advisories/GHSA-g3hv-75wg-m249) | Scope to `@typescript-eslint/typescript-estree`; legacy ESLint requires callable v3 and must not receive v11 |
+| `minimatch` | `11.0.8`; fixes [pattern preprocessing](https://github.com/advisories/GHSA-g3hv-75wg-m249), [quadratic wildcard-row compilation](https://github.com/advisories/GHSA-cf2h-pxjq-68xw), and [literal escaping](https://github.com/advisories/GHSA-c859-jr93-m5j4) | Scope to `@typescript-eslint/typescript-estree`; preserve brace expansion and literal matching. Legacy ESLint requires callable v3 and must not receive v11. |
 
 The consumer tests use timeout-limited Node subprocesses, with memory limits for oversized-input cases. Keep using installed Chromium through `CHROME_PATH`: LHCI's optional `puppeteerScript` discovery assumes the older synchronous `executablePath` API and needs review before enabling it. If old installation artifacts leave `extract-zip` resolvable, recreate only `site/node_modules` with a frozen install; the regression deliberately detects that residue.
 
