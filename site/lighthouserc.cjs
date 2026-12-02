@@ -1,3 +1,7 @@
+// Keep the child server on the audited loopback URLs, not an inherited host or port.
+process.env.HOSTNAME = "127.0.0.1";
+process.env.PORT = "3000";
+
 module.exports = {
   ci: {
     collect: {

@@ -111,7 +111,7 @@ CHROME_PATH="$(bun -e 'import {chromium} from "@playwright/test"; console.log(ch
   bun run lighthouse
 ```
 
-Use native absolute paths on Windows. Lighthouse audits the built standalone homepage and indexable second page twice each. Thresholds: performance ≥0.80, accessibility/best practices/SEO ≥0.95, CLS ≤0.1, total blocking time ≤400 ms. Optional analytics endpoints are blocked. Filtered views are deliberately non-indexable and remain covered by Playwright/axe, not an inappropriate SEO threshold. Reports are ignored locally and retained seven days in CI on failure.
+Use native absolute paths on Windows. The Lighthouse configuration pins its child server to `127.0.0.1:3000`, ignoring inherited `HOSTNAME` and `PORT` values. It audits the built standalone homepage and indexable second page twice each. Thresholds: performance ≥0.80, accessibility/best practices/SEO ≥0.95, CLS ≤0.1, total blocking time ≤400 ms. Optional analytics endpoints are blocked. Filtered views are deliberately non-indexable and remain covered by Playwright/axe, not an inappropriate SEO threshold. Reports are ignored locally and retained seven days in CI on failure.
 
 ### Migrations, exports, and packaging
 

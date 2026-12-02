@@ -543,8 +543,8 @@ Sources: [http-cache.test.ts](../site/tests/unit/http-cache.test.ts), [listing-u
 |---|---|
 | `matches If-None-Match %j: %j` | Missing, empty, nonmatching, wildcard, strong, weak, and list validators follow conditional-GET semantics |
 | `accepts only the canonical HTTPS LinkedIn listing matching the job ID` | Stored links cannot use another ID, unsafe/noncanonical URL spellings, credentials, tracking, control characters, or invalid IDs |
-| `accepts canonical HTTP and HTTPS origins` | Local default and production origin are parsed as origins |
-| `rejects values that are unsafe or are not origins` | Userinfo, paths, queries, fragments, retired host, insecure production scheme, and alternate production ports fail |
+| `accepts canonical HTTP and HTTPS origins` | Local defaults, production, case-insensitive schemes, and IPv6 loopback remain usable origins |
+| `rejects values that are unsafe or are not origins` | Userinfo (including empty), repaired paths/controls/backslashes, empty or populated queries/fragments, retired-host aliases, insecure production schemes, and alternate production ports fail |
 
 ### Browser-local state
 
