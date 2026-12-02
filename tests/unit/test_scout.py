@@ -620,8 +620,7 @@ def test_verified_unicode_aliases_cannot_hide_policy_disagreements(
     second_raw: dict[str, object],
     field: str,
 ) -> None:
-    # Harmless employer capitalization used to select the accepted variant while
-    # the old casefold-only key silently merged the differing policy interpretations.
+    # Employer capitalization must not hide contradictory classification evidence.
     first = candidate(raw={"company": "EXAMPLE LABS", **first_raw})
     second = candidate(raw={"company": "Example Labs", **second_raw})
     assert first.listing is not None

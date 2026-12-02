@@ -71,7 +71,7 @@ class HttpFetcher:
         client: httpx.AsyncClient | None = None,
         sleep: Sleep = asyncio.sleep,
     ) -> None:
-        """Create a bounded source client or reuse an injected offline client."""
+        """Create an unauthenticated source client or validate an injected client."""
         self.settings = settings
         self._sleep = sleep
         self._owns_client = client is None
@@ -143,7 +143,6 @@ class HttpFetcher:
                 "invalid_url",
                 "request URL is not an approved LinkedIn HTTPS endpoint",
             )
-        # Enforce authorization before creating any network traffic, including retries.
         if not self.settings.linkedin_crawl_authorized:
             raise FetchError(
                 "crawl_not_authorized",
@@ -221,8 +220,6 @@ class HttpFetcher:
                         f"LinkedIn returned HTTP {response.status_code}",
                         status_code=response.status_code,
                     )
-                # Other redirects, access denials, and rate limits are stop
-                # signals; only server failures are eligible for bounded retries.
                 if response.status_code >= 500:
                     transient_status = response.status_code
                     retry_after = _retry_after_seconds(response.headers.get("Retry-After"))

@@ -24,7 +24,6 @@ def test_github_alerts_render_as_material_admonitions_without_changing_other_tex
 def test_rendered_link_check_detects_missing_images_and_anchors(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, defect: str
 ) -> None:
-    # Importing the script does not read production state; override its output root.
     monkeypatch.setattr(check_built_docs, "ROOT", tmp_path)
     (tmp_path / "CNAME").write_text("docs.techopportunities.eu\n", encoding="utf-8")
     icon = tmp_path / check_built_docs.STAGED_ICON

@@ -419,8 +419,7 @@ def test_readme_merge_respects_repository_policy_and_validated_head(
     assert script.index('gh run watch "${validation_run_ids[$index]}" --compact --exit-status') < (
         merge_start
     )
-    # Exercise only the checked-in post-validation merge block. Every gh/jq call is fake;
-    # no commit, push, workflow dispatch, repository mutation, or network is possible.
+    # Execute only the post-validation merge block, with fake gh and jq commands.
     fakes = """
 set -euo pipefail
 pr_number=123
