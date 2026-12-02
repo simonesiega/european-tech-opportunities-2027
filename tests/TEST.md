@@ -278,7 +278,7 @@ Source: [unit/test_http.py](unit/test_http.py). All requests use mocks or the of
 | Test | Behavior protected |
 |---|---|
 | `test_linkedin_http_is_blocked_without_explicit_authorization` | Default settings cannot issue source requests |
-| `test_http_fetcher_rejects_non_linkedin_or_non_https_urls_without_network` | Host, scheme, userinfo, port, identity, path, query, and fragment boundaries reject unapproved endpoints before transport |
+| `test_http_fetcher_rejects_non_linkedin_or_non_https_urls_without_network` | Host (including trailing-dot pacing aliases), raw whitespace/controls repaired differently by URL parsers, scheme, userinfo, port, identity, path, query, and fragment boundaries reject unapproved endpoints before transport |
 | `test_http_fetcher_disables_redirects_on_an_injected_client` | Even a redirect-following injected client cannot leave the approved endpoint |
 | `test_public_listing_301_is_inconclusive_without_following_reading_or_retrying` | Missing/malformed/untrusted destinations and stream-cleanup failures stay inconclusive, sanitized, unread, unretried, and do not block unrelated requests |
 | `test_public_listing_301_exception_does_not_relax_other_source_stops` | The narrow public-301 exception never applies to guest endpoints, other redirects, authentication denials, or rate limits |

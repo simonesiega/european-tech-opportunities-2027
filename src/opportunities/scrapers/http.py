@@ -126,9 +126,12 @@ class HttpFetcher:
             port = parsed.port
         except ValueError as exc:
             raise FetchError("invalid_url", "LinkedIn request URL is malformed") from exc
-        hostname = (parsed.hostname or "").casefold().rstrip(".")
+        # Host aliases would create separate pacing buckets for the same source.
+        hostname = (parsed.hostname or "").casefold()
+        # urllib strips some raw controls that HTTPX interprets differently.
         if (
-            parsed.scheme.casefold() != "https"
+            re.search(r"[\s\x00-\x1f\x7f-\x9f]", url) is not None
+            or parsed.scheme.casefold() != "https"
             or hostname != _LINKEDIN_HOST
             or parsed.username is not None
             or parsed.password is not None

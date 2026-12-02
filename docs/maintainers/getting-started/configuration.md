@@ -208,7 +208,7 @@ The retry delay is the greater of the exponential backoff and a valid `Retry-Aft
 
 The transport also enforces:
 
-- the fixed `www.linkedin.com` HTTPS host before any request;
+- the fixed `www.linkedin.com` HTTPS host before any request, rejecting subdomains, trailing-dot aliases, and raw whitespace/control characters that URL parsers could interpret differently;
 - disabled redirects;
 - direct requests from its managed client, ignoring ambient proxy variables;
 - rejection of preconfigured Cookie headers and source response cookies;
