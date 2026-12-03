@@ -42,7 +42,9 @@ GID 10001
 
 The Compose services also drop all Linux capabilities and set `no-new-privileges`.
 
-The images install only the dependencies required by their target and use committed lockfiles, versioned images, and immutable image digests for reproducible builds. Both Debian runtime targets pin security revisions for APT (`apt` and `libapt-pkg7.0`), `gzip`, PCRE2, SQLite, OpenSSL, Perl, zlib, and Zstandard. APT is pinned to `3.0.4`, zlib to `1:1.3.dfsg+really1.3.1-1+deb13u1`, and `libzstd1` to `1.5.7+dfsg-1+deb13u1` to address the fixable high-severity findings that block Docker CI, including CVE-2026-124851. Keep these revisions until they are incorporated into the base-image digests. Update the pins and package versions together; an unavailable exact package version is intentionally a build failure rather than a silent fallback.
+The images use committed lockfiles and digest-pinned bases. Both Debian runtimes apply exact security-package pins for APT, glibc, gzip, PCRE2, SQLite, OpenSSL, Perl, shadow, XZ, zlib, and Zstandard, including lower-severity fixes outside the high/critical CI gate. The `Dockerfile` lists every pinned package and version.
+
+Keep each pin until the base image includes its fix. Review the pins when updating a base digest; an unavailable exact version intentionally fails the build rather than falling back.
 
 ## Build images
 

@@ -55,6 +55,7 @@ All notable changes to European Tech Opportunities 2027 are documented in this f
 
 ### Security
 
+- Apply available Debian glibc, shadow, and XZ security fixes in both production images, including lower-severity findings outside the high/critical CI gate.
 - Preserve snapshot outputs and restore targets claimed after preflight; recheck SQLite sidecars before promotion, and refuse local replacement if canonical database bytes or file type change during publication.
 - Patch Windows batch-argument injection in `cross-spawn`, automatic-pong memory exhaustion in both `ws` release lines, and minimatch wildcard compilation and literal escaping; keep brace expansion compatible with each consumer.
 - Reject trailing-dot LinkedIn aliases and raw URL whitespace/controls before transport, preventing split pacing budgets and disagreements between URL parsers.
