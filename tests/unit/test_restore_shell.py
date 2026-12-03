@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from sqlalchemy import Engine
 
+from opportunities.database.snapshots import create_snapshot
 from opportunities.utils.paths import find_project_root
 from tests.shell_helpers import offline_shell_environment
 
@@ -150,50 +154,127 @@ def test_no_snapshot_and_no_local_state_must_pass_legacy_guard(tmp_path: Path) -
     assert not (tmp_path / "state/opportunities.db").exists()
 
 
-def test_snapshot_store_preserves_a_mismatched_local_database(tmp_path: Path) -> None:
-    database = tmp_path / "opportunities.db"
-    database.write_bytes(b"unsnapshotted canonical state")
-    key = tmp_path / "key"
-    hosts = tmp_path / "known_hosts"
-    key.write_text("placeholder", encoding="utf-8")
-    hosts.write_text("placeholder", encoding="utf-8")
-    fake_bin = tmp_path / "bin"
+@pytest.mark.parametrize("recovery", ["snapshot", "bootstrap"])
+@pytest.mark.parametrize(
+    "claim", ["preexisting", "none", "file", "directory", "-wal", "-shm", "-journal"]
+)
+def test_restore_preserves_state_claimed_before_or_during_transfer(
+    tmp_path: Path, engine: Engine, recovery: str, claim: str
+) -> None:
+    source_path = engine.url.database
+    assert source_path is not None
+    source = Path(source_path)
+    original = source.read_bytes()
+    snapshot = tmp_path / "snapshot.db"
+    manifest_path = tmp_path / "snapshot.json"
+    manifest = create_snapshot(
+        source,
+        snapshot,
+        manifest_path,
+        key_prefix="canonical-state",
+        retention_days=365,
+        repository="example/opportunities",
+        run_id="123",
+        run_attempt=1,
+        created_at=datetime(2026, 7, 20, tzinfo=UTC),
+    )
+    workspace = tmp_path / "recovery"
+    scripts = workspace / "scripts/database"
+    scripts.mkdir(parents=True)
+    for name in (
+        "canonical_state_store.sh",
+        "canonical_snapshot.py",
+        "sftp_publication.sh",
+        "bootstrap_sqlite.py",
+    ):
+        shutil.copyfile(ROOT / "scripts/database" / name, scripts / name)
+    database = workspace / "opportunities.db"
+    foreign = b"unsnapshotted canonical state"
+    if claim == "preexisting":
+        database.write_bytes(foreign)
+    fake_bin = workspace / "bin"
     fake_bin.mkdir()
-    for name, content in {
-        "sftp": (
-            "#!/bin/bash\nwhile IFS= read -r line; do\n"
-            '  printf "%s\\n" "$line" >> "$FAKE_SFTP_LOG"\n'
-            '  if [[ "$line" == \'ls -1 "/state"\' ]]; then\n'
-            '    printf "/state/canonical-state\\n"\n'
-            '  elif [[ "$line" == \'ls -1 "/state/canonical-state"\' ]]; then\n'
-            '    printf "/state/canonical-state/latest.json\\n"\n'
-            '  elif [[ "$line" == get*latest.json* ]]; then\n'
-            '    printf "snapshot manifest\\n" > "$CANONICAL_STATE_WORK_DIR/latest.json"\n'
-            "  fi\ndone\n"
-        ),
-        "uv": (
-            '#!/bin/bash\nif [[ " $* " == *" key "* ]]; then\n'
-            '  printf "canonical-state/snapshots/2026/test.db\\n"\n'
-            "else\n  exit 1\nfi\n"
-        ),
-    }.items():
+    # Only transport is faked. Both recovery paths verify genuine migrated SQLite
+    # bytes; the competing claim happens after download, before final promotion.
+    transport = (
+        f"#!{sys.executable}\n"
+        + r"""
+import os
+import shlex
+import shutil
+import sys
+from pathlib import Path
+
+log = Path(os.environ["FAKE_TRANSPORT_LOG"])
+database = Path(os.environ["CANONICAL_STATE_DATABASE"])
+snapshot = Path(os.environ["FAKE_SNAPSHOT_DATABASE"])
+
+def claim_target():
+    claim = os.environ["FAKE_CLAIM"]
+    if claim == "file":
+        database.write_bytes(b"unsnapshotted canonical state")
+    elif claim == "directory":
+        database.mkdir()
+        (database / "evidence").write_bytes(b"preserve this directory")
+    elif claim.startswith("-"):
+        Path(f"{database}{claim}").write_bytes(b"preserve late SQLite state")
+
+if Path(sys.argv[0]).name == "sftp":
+    for line in sys.stdin:
+        command = shlex.split(line)
+        with log.open("a") as stream:
+            stream.write(" ".join(command) + "\n")
+        if command == ["ls", "-1", "/state"]:
+            if os.environ["FAKE_RECOVERY"] == "snapshot":
+                print("/state/canonical-state")
+        elif command == ["ls", "-1", "/state/canonical-state"]:
+            print("/state/canonical-state/latest.json")
+        elif command[0] == "get":
+            is_manifest = command[1].endswith("latest.json")
+            shutil.copyfile(os.environ["FAKE_SNAPSHOT_MANIFEST"] if is_manifest else snapshot,
+                            command[2])
+            if not is_manifest:
+                claim_target()
+        elif command[0] != "cd":
+            raise SystemExit(9)
+else:
+    with log.open("a") as stream:
+        stream.write("ssh\n")
+    if "python3" in sys.argv:
+        sys.stdin.buffer.read()
+        sys.stdout.buffer.write(snapshot.read_bytes())
+        sys.stdout.buffer.flush()
+        claim_target()
+"""
+    )
+    for name in ("sftp", "ssh"):
         executable = fake_bin / name
-        executable.write_text(content, encoding="utf-8")
+        executable.write_text(transport, encoding="utf-8")
         executable.chmod(0o755)
-    log = tmp_path / "sftp.log"
+    log = workspace / "transport.log"
     base_environment = offline_shell_environment(tmp_path)
     result = subprocess.run(
-        ["bash", str(ROOT / "scripts/database/canonical_state_store.sh"), "restore"],
-        cwd=tmp_path,
+        ["bash", str(ROOT / "scripts/database/restore_canonical_state.sh")],
+        cwd=workspace,
         env={
             **base_environment,
             "PATH": f"{fake_bin}{os.pathsep}{base_environment['PATH']}",
             "VPS_BACKUP_HOST": "test.invalid",
-            "VPS_BACKUP_SSH_KEY": str(key),
-            "VPS_BACKUP_KNOWN_HOSTS": str(hosts),
+            "VPS_BACKUP_SSH_PRIVATE_KEY": "test-placeholder",
+            "VPS_SSH_KNOWN_HOSTS": "test-placeholder",
+            "VPS_HOST": "test.invalid",
+            "VPS_USER": "test-user",
+            "VPS_SSH_PRIVATE_KEY": "test-placeholder",
             "CANONICAL_STATE_DATABASE": str(database),
-            "CANONICAL_STATE_WORK_DIR": str(tmp_path / "work"),
-            "FAKE_SFTP_LOG": str(log),
+            "CANONICAL_STATE_WORK_DIR": str(workspace / "work"),
+            "CANONICAL_STATE_SSH_DIR": str(workspace / "credentials"),
+            "GITHUB_RUN_ID": "123",
+            "PYTHONPATH": str(ROOT / "src"),
+            "FAKE_TRANSPORT_LOG": str(log),
+            "FAKE_SNAPSHOT_DATABASE": str(snapshot),
+            "FAKE_SNAPSHOT_MANIFEST": str(manifest_path),
+            "FAKE_RECOVERY": recovery,
+            "FAKE_CLAIM": claim,
         },
         capture_output=True,
         text=True,
@@ -201,10 +282,29 @@ def test_snapshot_store_preserves_a_mismatched_local_database(tmp_path: Path) ->
         timeout=30,
     )
     assert not (tmp_path / "blocked-network.log").exists(), result.stderr
-    assert result.returncode != 0
-    assert "preserve" in result.stderr.lower()
-    assert database.read_bytes() == b"unsnapshotted canonical state"
-    assert "test.db" not in log.read_text(encoding="utf-8")
+    assert source.read_bytes() == original
+    assert (result.returncode == 0) == (claim == "none"), result.stderr
+    candidate = Path(f"{database}.{'sftp-restore' if recovery == 'snapshot' else 'bootstrap'}-123")
+    if claim == "none":
+        assert database.read_bytes() == snapshot.read_bytes()
+        assert not candidate.exists()
+    elif claim == "preexisting":
+        assert database.read_bytes() == foreign
+        assert not candidate.exists()
+        assert manifest.database_key not in log.read_text(encoding="utf-8")
+    else:
+        assert candidate.read_bytes() == snapshot.read_bytes()
+        if claim == "file":
+            assert database.read_bytes() == foreign
+        elif claim == "directory":
+            assert list(database.iterdir()) == [database / "evidence"]
+            assert (database / "evidence").read_bytes() == b"preserve this directory"
+        else:
+            assert not database.exists()
+            assert Path(f"{database}{claim}").read_bytes() == b"preserve late SQLite state"
+    if recovery == "snapshot" or claim == "preexisting":
+        assert "ssh\n" not in log.read_text(encoding="utf-8")
+    assert not list((workspace / "credentials").iterdir())
 
 
 @pytest.mark.parametrize("operation", ["restore", "publish"])

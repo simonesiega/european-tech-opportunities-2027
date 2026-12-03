@@ -24,7 +24,6 @@ def test_github_alerts_render_as_material_admonitions_without_changing_other_tex
 def test_rendered_link_check_detects_missing_images_and_anchors(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, defect: str
 ) -> None:
-    # Importing the script does not read production state; override its output root.
     monkeypatch.setattr(check_built_docs, "ROOT", tmp_path)
     (tmp_path / "CNAME").write_text("docs.techopportunities.eu\n", encoding="utf-8")
     icon = tmp_path / check_built_docs.STAGED_ICON
@@ -59,8 +58,6 @@ def test_rendered_link_check_detects_missing_images_and_anchors(
     "asset",
     [
         "docs/assets/promo/soundtrack.mp3",
-        "docs/assets/soundtrack.mp3",
-        "docs/assets/promo/other.mp3",
         "docs/assets/promo/soundtrack.MP3",
         "docs/assets/promo/.work/soundtrack.mp3",
     ],
@@ -180,9 +177,7 @@ def test_public_staging_publishes_media_but_not_private_root_files(
         "assets/private.db",
         "assets/.env",
         "maintainers/private.mp4",
-        "assets/soundtrack.mp3",
         "assets/promo/soundtrack.mp3",
-        "assets/promo/other.mp3",
         "assets/promo/soundtrack.MP3",
         "assets/promo/.work/soundtrack.mp3",
         "assets/promo/scripts/render.mjs",

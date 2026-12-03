@@ -974,6 +974,8 @@ def test_add_job_reports_persisted_changes_without_rendering(tmp_path: Path) -> 
         (["--category", "cybersecurity"], "conflicts with classifier"),
         (["--employment-type", "new-grad"], "conflicts with classifier"),
         (["--posted-at", "2026-06-01T12:00:00"], "explicit timezone"),
+        (["--posted-at", "0001-01-01T00:00:00+01:00"], "timestamp must be representable in UTC"),
+        (["--posted-at", "9999-12-31T23:59:59-01:00"], "timestamp must be representable in UTC"),
         (["--posted-at", "2100-01-01T00:00:00Z"], "cannot be in the future"),
         (["--company", "SensitiveExample" * 20], "Invalid listing fields"),
     ],
@@ -1003,6 +1005,7 @@ def test_add_job_rejects_invalid_input(tmp_path: Path, extra_args: list[str], me
 
     assert result.exit_code == 2
     assert message in result.output
+    assert "Traceback" not in result.output
     assert "SensitiveExample" not in result.output
     repository, engine = repository_for(environment)
     try:
@@ -1131,6 +1134,18 @@ def test_add_jobs_no_render_only_updates_sqlite(tmp_path: Path) -> None:
             ),
             "explicit timezone",
         ),
+        *[
+            (
+                json.dumps(
+                    [
+                        _manual_batch_record("1111111111"),
+                        {**_manual_batch_record("2222222222"), "posted_at": timestamp},
+                    ]
+                ),
+                "job 2: timestamp must be representable in UTC",
+            )
+            for timestamp in ("0001-01-01T00:00:00+01:00", "9999-12-31T23:59:59-01:00")
+        ],
         (
             '[{"url":"https://www.linkedin.com/jobs/view/1111111111","url":"must-not-echo"}]',
             "valid UTF-8 JSON",
@@ -1148,6 +1163,8 @@ def test_add_jobs_no_render_only_updates_sqlite(tmp_path: Path) -> None:
         "duplicate-id",
         "invalid-type",
         "naive-time",
+        "utc-underflow",
+        "utc-overflow",
         "duplicate-key",
         "deeply-nested",
         "oversize",

@@ -127,5 +127,17 @@ ssh \
   < scripts/database/bootstrap_sqlite.py >"$bootstrap_download"
 
 verify_database "$bootstrap_download"
-mv -f "$bootstrap_download" "$CANONICAL_STATE_DATABASE"
+# The remote backup can outlive preflight; never detach late local SQLite state.
+for sidecar in "${CANONICAL_STATE_DATABASE}-wal" \
+  "${CANONICAL_STATE_DATABASE}-shm" "${CANONICAL_STATE_DATABASE}-journal"; do
+  if [[ -e "$sidecar" || -L "$sidecar" ]]; then
+    echo "Canonical SQLite sidecar exists; preserve state and bootstrap staging for investigation." >&2
+    exit 1
+  fi
+done
+if ! ln -T -- "$bootstrap_download" "$CANONICAL_STATE_DATABASE" 2>/dev/null; then
+  echo "Cannot promote bootstrapped canonical state without overwriting; preserve the target and bootstrap staging." >&2
+  exit 1
+fi
+rm -- "$bootstrap_download"
 echo "Bootstrapped canonical state from the reviewed live VPS database."

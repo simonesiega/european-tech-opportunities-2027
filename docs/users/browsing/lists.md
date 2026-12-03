@@ -12,7 +12,7 @@ Select the bookmark icon in a row's **Your list** column. Select it again to uns
 
 Select the check icon beside the bookmark after you have applied on the original website. Select it again to unmark it. Choose the applied count to view these roles.
 
-This is a reminder for you, not an application submission, confirmation from an employer, or application tracker with notes or documents. A role can be both saved and applied.
+This records your own reminder; it neither submits an application nor confirms receipt by an employer. A role can be both saved and applied.
 
 ## Hide and restore a role
 

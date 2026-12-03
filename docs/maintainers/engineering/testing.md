@@ -24,17 +24,15 @@ Keep regressions near their owner. Assert resulting state and public responses r
 
 ### Reviewing existing tests
 
-Evaluate a test by the regression it detects, not whether it was AI-assisted or how much code it contains:
+Keep tests that catch a plausible regression in a documented contract:
 
-- Compare its stated contract with the owner implementation, fixtures, and neighboring tests before keeping, refactoring, or removing it.
-- Challenge the assertion with a plausible wrong implementation in a disposable copy. First run an unchanged control; import or setup failures do not prove that a mutation was detected.
-- Make competing outcomes distinguishable: force reversed async completion, isolate each searchable field, include offset timestamps that cross a UTC date boundary, and sort multiple distinguishable rows rather than a single saved item.
-- Make negative fixtures valid apart from the selected defect, and check the intended failure category. Malformed JSON must not let a test pass when the encoding, content-type, or size guard it claims to protect is missing.
-- Assert complete allowlists and actual row multiplicity where privacy or publication accuracy requires them. Do not let partial matches, deduplication, or datetime instant equality hide extra data or missing normalization.
-- Remove a case only when remaining coverage protects the same boundary. Exact fixture duplicates and simpler examples subsumed by a boundary matrix do not need separate tests. A forbidden file extension does not need a second symlink case when the extension matrix rejects it and an allowed-extension symlink test protects against content leakage.
-- Keep filter truth tables in shared-helper tests and representative control/history/sorting journeys in the browser. Do not add browser scenarios for every combination or freeze the incidental order in which search fields are concatenated.
+- Compare the test with its implementation, fixtures, and neighboring coverage before refactoring or removing it.
+- Use fixtures that distinguish correct and incorrect results: out-of-order task completion, multiple sortable rows, and timestamps with meaningful offset or microsecond differences.
+- Keep negative fixtures valid except for the defect under test, and assert the intended failure. A JSON parse error must not stand in for a response-size or encoding check.
+- Check complete field allowlists and row counts where privacy or publication accuracy requires them; partial matches and deduplication can hide extra data.
+- Remove redundant cases only when another test protects the same boundary. Test shared filtering logic in units and control wiring, history, and keyboard behavior in browser journeys.
 
-Keep mutation probes offline and disposable; do not weaken production behavior, source-access interlocks, or quality thresholds to make tests pass. Mutation checks supplement contract review and coverage, rather than becoming a target test count.
+For uncertain assertions, try a plausible wrong implementation in a disposable offline copy. Run an unchanged control first; setup and import failures do not count as detecting the mutation. Do not weaken source-access interlocks or quality thresholds.
 
 ## Suite map
 
@@ -45,8 +43,6 @@ The source-adjacent [test inventory and review](https://github.com/simonesiega/e
 - `tests/benchmarks/`: offline parsing and full classifier decisions; compare only equivalent environments.
 - `site/tests/unit/`: URL/API/state/serialization helpers, seeded bounded `fast-check` query-parser properties, and isolated startup/tooling regressions.
 - `site/tests/e2e/`: HTTP contracts and representative browser journeys against synthetic SQLite and exports, including axe scans.
-
-Do not use component string snapshots as substitutes for interaction tests. In particular, “button contains label” assertions do not demonstrate that saving persists, keyboard focus survives, or a private ID stays off the network.
 
 ## Validation paths
 
@@ -111,7 +107,7 @@ CHROME_PATH="$(bun -e 'import {chromium} from "@playwright/test"; console.log(ch
   bun run lighthouse
 ```
 
-Use native absolute paths on Windows. Lighthouse audits the built standalone homepage and indexable second page twice each. Thresholds: performance ≥0.80, accessibility/best practices/SEO ≥0.95, CLS ≤0.1, total blocking time ≤400 ms. Optional analytics endpoints are blocked. Filtered views are deliberately non-indexable and remain covered by Playwright/axe, not an inappropriate SEO threshold. Reports are ignored locally and retained seven days in CI on failure.
+Use native absolute paths on Windows. The Lighthouse configuration pins its child server to `127.0.0.1:3000`, ignoring inherited `HOSTNAME` and `PORT` values. It audits the built standalone homepage and indexable second page twice each. Thresholds: performance ≥0.80, accessibility/best practices/SEO ≥0.95, CLS ≤0.1, total blocking time ≤400 ms. Optional analytics endpoints are blocked. Filtered views are deliberately non-indexable and remain covered by Playwright/axe. Reports are ignored locally and retained seven days in CI on failure.
 
 ### Migrations, exports, and packaging
 
@@ -139,18 +135,18 @@ CodeQL, Gitleaks, Dependency Review and Scorecard have distinct roles in [Automa
 
 | Dependency | Pin and reason | Compatibility and regression boundary |
 |---|---|---|
-| `brace-expansion`, `tmp`, `uuid` | Patched versions support older tooling | Preserve `uuid`'s CommonJS API |
+| `brace-expansion`, `tmp`, `uuid` | Patched versions support older tooling; minimatch 11 receives scoped `brace-expansion` `5.0.12`, while legacy consumers retain `1.1.21` | Preserve both brace-expansion APIs and `uuid`'s CommonJS API |
 | `basic-ftp` | `6.2.4`; fixes [pathological Unix listings](https://github.com/advisories/GHSA-c475-qrg2-pj4r), [inherited MLSD fact names](https://github.com/advisories/GHSA-5pm8-86m8-9m6r), and [uncaught control-character errors](https://github.com/advisories/GHSA-r4jh-29pc-gfqr) | Preserve `get-uri`'s CommonJS client API, bound malformed listings, parse `__proto__` facts without crashing or FTP access, and retain v6's rejection of separate transfer hosts |
 | `puppeteer-core` | `25.14.0`; removes `extract-zip`, affected by unpatched symlink traversal ([GHSA-jmr9-qjv8-65gv](https://github.com/advisories/GHSA-jmr9-qjv8-65gv), [GHSA-7pqw-9j4j-h8q3](https://github.com/advisories/GHSA-7pqw-9j4j-h8q3)) | Lighthouse's ESM and LHCI's CommonJS loaders must resolve the same working API without the extractor |
 | Zod | `4.6.7`; [oversized collection validation before 4.6.6](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5) | Actual React Hooks and browser-protocol consumers reject oversized arrays before visiting elements; valid arrays still parse |
 | `ip-address` | `10.7.4`; [malformed IPv6 denial of service](https://github.com/advisories/GHSA-rxp7-6hxx-x8q5) | Preserve SOCKS's exact IPv6 byte API and bound malformed zone parsing without network access |
 | `body-parser` | `1.20.9`; [crash on compressed requests with trailing bytes](https://github.com/advisories/GHSA-27r3-jxmh-p828) | Keep Express on the compatible 1.x API, not 2.x |
 | `fast-uri`, `qs` | `3.1.9`, `6.16.1`; URI normalization and comma-array serialization fixes | Exercise actual Ajv and body-parser consumers with safe and malformed inputs |
-| `minimatch` | `11.0.1`; [pattern preprocessing denial of service](https://github.com/advisories/GHSA-g3hv-75wg-m249) | Scope to `@typescript-eslint/typescript-estree`; legacy ESLint requires callable v3 and must not receive v11 |
+| `minimatch` | `11.0.8`; fixes [pattern preprocessing](https://github.com/advisories/GHSA-g3hv-75wg-m249), [quadratic wildcard-row compilation](https://github.com/advisories/GHSA-cf2h-pxjq-68xw), and [literal escaping](https://github.com/advisories/GHSA-c859-jr93-m5j4) | Scope to `@typescript-eslint/typescript-estree`; preserve brace expansion and literal matching. Legacy ESLint requires callable v3 and must not receive v11. |
 
-The consumer tests use timeout-limited Node subprocesses, with memory limits for oversized-input cases. Keep using installed Chromium through `CHROME_PATH`: LHCI's optional `puppeteerScript` discovery assumes the older synchronous `executablePath` API and needs review before enabling it. If old installation artifacts leave `extract-zip` resolvable, recreate only `site/node_modules` with a frozen install; the regression deliberately detects that residue.
+The consumer tests use timeout-limited Node subprocesses, with memory limits for oversized-input cases. Keep using installed Chromium through `CHROME_PATH`: LHCI's optional `puppeteerScript` discovery assumes the older synchronous `executablePath` API and needs review before enabling it. If `extract-zip` remains resolvable, recreate only `site/node_modules` with a frozen install.
 
-The nested minimatch override uses Bun lockfile format 3. Use pinned Bun `1.4.3` or the Dockerfile's `1.4.4`, not an older version that cannot read it.
+The nested minimatch override uses Bun lockfile format 3. Use pinned Bun `1.4.3` or the Dockerfile's `1.4.5`, not an older version that cannot read it.
 
 ### Benchmarks
 

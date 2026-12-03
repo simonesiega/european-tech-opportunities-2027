@@ -247,21 +247,30 @@ def test_snapshot_preserves_other_operations_staging_files(workspace: Path) -> N
 
 
 @pytest.mark.parametrize("output_name", ["first.db", "first.json"])
-def test_failed_snapshot_preserves_outputs_it_did_not_publish(
-    workspace: Path, monkeypatch: pytest.MonkeyPatch, output_name: str
+@pytest.mark.parametrize("inspection_succeeds", [False, True])
+def test_snapshot_preserves_outputs_claimed_after_preflight(
+    workspace: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    output_name: str,
+    inspection_succeeds: bool,
 ) -> None:
     source = workspace / "source.db"
     _database(source)
     original = source.read_bytes()
     foreign = workspace / output_name
 
-    def fail_inspection(_path: Path) -> snapshots.DatabaseMetadata:
-        # Create this after preflight to model another operation claiming the output path.
-        foreign.write_bytes(b"foreign output")
-        raise SnapshotError("synthetic inspection failure")
+    inspect = snapshots.inspect_database
 
-    monkeypatch.setattr(snapshots, "inspect_database", fail_inspection)
-    with pytest.raises(SnapshotError, match="synthetic inspection failure"):
+    def claim_output(path: Path) -> snapshots.DatabaseMetadata:
+        # A successful backup must not overwrite a path claimed after preflight either.
+        foreign.write_bytes(b"foreign output")
+        if not inspection_succeeds:
+            raise SnapshotError("synthetic inspection failure")
+        return inspect(path)
+
+    monkeypatch.setattr(snapshots, "inspect_database", claim_output)
+    message = "must not already exist" if inspection_succeeds else "synthetic inspection failure"
+    with pytest.raises(SnapshotError, match=message):
         _create_bundle(workspace)
     assert foreign.read_bytes() == b"foreign output"
     assert source.read_bytes() == original
@@ -274,14 +283,14 @@ def test_partial_snapshot_promotion_cleans_only_owned_files(
     source = workspace / "source.db"
     _database(source)
     original = source.read_bytes()
-    replace = os.replace
+    link = os.link
 
     def fail_manifest_promotion(source_path: Path, destination_path: Path) -> None:
         if destination_path == workspace / "first.json":
             raise OSError("synthetic promotion failure")
-        replace(source_path, destination_path)
+        link(source_path, destination_path)
 
-    monkeypatch.setattr(os, "replace", fail_manifest_promotion)
+    monkeypatch.setattr(os, "link", fail_manifest_promotion)
     with pytest.raises(OSError, match="synthetic promotion failure"):
         _create_bundle(workspace)
     assert source.read_bytes() == original

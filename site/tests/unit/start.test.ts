@@ -32,8 +32,7 @@ test.each(["defaults", "relative", "absolute"] as const)(
       fileURLToPath(new URL("../../scripts/start.mjs", import.meta.url)),
       path.join(site, "scripts", "start.mjs")
     );
-    // Model the standalone server's cwd change without starting a service or
-    // reading a real database, environment file, or deployment configuration.
+    // Model standalone chdir with a server stub; no service or database is opened.
     writeFileSync(
       path.join(standalone, "server.js"),
       `process.chdir(__dirname);

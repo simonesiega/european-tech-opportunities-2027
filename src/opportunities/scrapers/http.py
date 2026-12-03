@@ -71,7 +71,7 @@ class HttpFetcher:
         client: httpx.AsyncClient | None = None,
         sleep: Sleep = asyncio.sleep,
     ) -> None:
-        """Create a bounded source client or reuse an injected offline client."""
+        """Create an unauthenticated source client or validate an injected client."""
         self.settings = settings
         self._sleep = sleep
         self._owns_client = client is None
@@ -126,9 +126,12 @@ class HttpFetcher:
             port = parsed.port
         except ValueError as exc:
             raise FetchError("invalid_url", "LinkedIn request URL is malformed") from exc
-        hostname = (parsed.hostname or "").casefold().rstrip(".")
+        # Host aliases would create separate pacing buckets for the same source.
+        hostname = (parsed.hostname or "").casefold()
+        # urllib strips some raw controls that HTTPX interprets differently.
         if (
-            parsed.scheme.casefold() != "https"
+            re.search(r"[\s\x00-\x1f\x7f-\x9f]", url) is not None
+            or parsed.scheme.casefold() != "https"
             or hostname != _LINKEDIN_HOST
             or parsed.username is not None
             or parsed.password is not None
@@ -140,7 +143,6 @@ class HttpFetcher:
                 "invalid_url",
                 "request URL is not an approved LinkedIn HTTPS endpoint",
             )
-        # Enforce authorization before creating any network traffic, including retries.
         if not self.settings.linkedin_crawl_authorized:
             raise FetchError(
                 "crawl_not_authorized",
@@ -218,8 +220,6 @@ class HttpFetcher:
                         f"LinkedIn returned HTTP {response.status_code}",
                         status_code=response.status_code,
                     )
-                # Other redirects, access denials, and rate limits are stop
-                # signals; only server failures are eligible for bounded retries.
                 if response.status_code >= 500:
                     transient_status = response.status_code
                     retry_after = _retry_after_seconds(response.headers.get("Retry-After"))

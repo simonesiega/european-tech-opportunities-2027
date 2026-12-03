@@ -73,10 +73,10 @@ Source: [integration/test_cli.py](integration/test_cli.py).
 | `test_unknown_search_is_rejected_without_network` | Mistyped/disabled search selection fails before source access |
 | `test_add_job_persists_and_renders_without_authorization_or_network` | Offline manual insertion validates identity and offset timestamps, renders public projections, and invents no collection history |
 | `test_add_job_reports_persisted_changes_without_rendering` | Added, updated, and unchanged messages agree with real persisted rows; repeated writes keep one identity and create no projections or collection runs |
-| `test_add_job_rejects_invalid_input` | Unsafe URLs, unsupported values, policy conflicts, ambiguous/future timestamps, and oversized text fail before writes without echoing private input |
+| `test_add_job_rejects_invalid_input` | Unsafe URLs, unsupported values, policy conflicts, ambiguous/future or UTC-overflowing timestamps, and oversized text fail before writes without tracebacks or private input |
 | `test_add_jobs_persists_three_and_renders_without_network` | A reviewed batch is persisted and published offline with correct counts and no invented collection history |
 | `test_add_jobs_no_render_only_updates_sqlite` | Batch insertion honors the SQLite-only mode |
-| `test_add_jobs_rejects_bad_batch_before_writing` | Empty/oversized batches, invalid later rows, unknown/missing fields, duplicate IDs/JSON keys, types, timestamps, nesting, and size limits reject the whole input without writes |
+| `test_add_jobs_rejects_bad_batch_before_writing` | Empty/oversized batches, invalid later rows (including UTC conversion overflow), unknown/missing fields, duplicate IDs/JSON keys, types, timestamps, nesting, and size limits reject the whole input without writes |
 
 ### README projection
 
@@ -201,7 +201,8 @@ Sources: [unit/test_config.py](unit/test_config.py), [unit/test_models.py](unit/
 | `test_discovered_job_normalizes_required_text_without_losing_unicode` | Required text decodes entities, collapses whitespace, and retains Unicode instead of merely satisfying string types |
 | `test_raw_job_rejects_non_string_locations` | Malformed location items cannot cross the parser-model boundary |
 | `test_job_models_canonicalize_listing_urls_consistently` | Raw and discovered models strip tracking and normalize the same identity URL |
-| `test_job_models_normalize_timestamps_to_utc` | Raw, discovered, and stored posting/lifecycle fields normalize naive, UTC, and positive/negative offset evidence to actual UTC, preserving microseconds across date boundaries; instant equality alone is insufficient |
+| `test_job_models_normalize_timestamps_to_utc` | Raw, discovered, and stored posting/lifecycle fields normalize naive, UTC, and positive/negative offset evidence to actual UTC, preserving microseconds and the inclusive year boundaries; instant equality alone is insufficient |
+| `test_job_models_reject_unrepresentable_utc_timestamps` | Offset underflow/overflow produces a validation error on exactly the affected posting or lifecycle field across raw, discovered, and stored models, never an uncaught conversion exception |
 | `test_public_url_canonicalization_removes_tracking_and_normalizes_host` | Tracking/fragments/default ports are removed while meaningful query parameters retain deterministic order |
 | `test_public_url_canonicalization_rejects_unsafe_targets` | Non-HTTPS, local/internal, malformed-host, and script URLs are rejected |
 | `test_linkedin_listing_url_must_match_the_canonical_job_id` | Safe-looking links with another job's ID cannot be persisted as the listing URL |
@@ -278,7 +279,7 @@ Source: [unit/test_http.py](unit/test_http.py). All requests use mocks or the of
 | Test | Behavior protected |
 |---|---|
 | `test_linkedin_http_is_blocked_without_explicit_authorization` | Default settings cannot issue source requests |
-| `test_http_fetcher_rejects_non_linkedin_or_non_https_urls_without_network` | Host, scheme, userinfo, port, identity, path, query, and fragment boundaries reject unapproved endpoints before transport |
+| `test_http_fetcher_rejects_non_linkedin_or_non_https_urls_without_network` | Host (including trailing-dot pacing aliases), raw whitespace/controls repaired differently by URL parsers, scheme, userinfo, port, identity, path, query, and fragment boundaries reject unapproved endpoints before transport |
 | `test_http_fetcher_disables_redirects_on_an_injected_client` | Even a redirect-following injected client cannot leave the approved endpoint |
 | `test_public_listing_301_is_inconclusive_without_following_reading_or_retrying` | Missing/malformed/untrusted destinations and stream-cleanup failures stay inconclusive, sanitized, unread, unretried, and do not block unrelated requests |
 | `test_public_listing_301_exception_does_not_relax_other_source_stops` | The narrow public-301 exception never applies to guest endpoints, other redirects, authentication denials, or rate limits |
@@ -405,7 +406,7 @@ Sources: [unit/test_snapshots.py](unit/test_snapshots.py) and [unit/test_bootstr
 | `test_snapshot_manifest_rejects_unknown_fields` | Unapproved manifest metadata is rejected rather than silently trusted |
 | `test_snapshot_never_deletes_source_matching_old_staging_names` | A source named like a historical temporary file remains untouched |
 | `test_snapshot_preserves_other_operations_staging_files` | Another operation's temporary files are not owned by this snapshot |
-| `test_failed_snapshot_preserves_outputs_it_did_not_publish` | Failure after preflight cannot delete output claimed by another operation |
+| `test_snapshot_preserves_outputs_claimed_after_preflight` | Another operation's database or manifest survives both inspection failure and attempted promotion after a successful backup |
 | `test_partial_snapshot_promotion_cleans_only_owned_files` | Interrupted manifest promotion cleans this operation's files, never the source |
 | `test_snapshot_rejects_source_sidecar_outputs` | Neither database nor manifest output may overwrite source WAL/SHM/journal paths |
 | `test_snapshot_validates_manifest_limits_before_writing` | Boolean/fractional counts, oversized keys, and retention overflow fail before touching source/output |
@@ -437,12 +438,12 @@ Sources: [unit/test_activate_release.py](unit/test_activate_release.py), [unit/t
 | `test_preexisting_bootstrap_candidate_is_not_deleted` | An existing recovery candidate belongs to its prior operation |
 | `test_invalid_restored_candidate_stops_without_bootstrap` | Invalid restored state remains for diagnosis rather than triggering a legacy fallback |
 | `test_no_snapshot_and_no_local_state_must_pass_legacy_guard` | Failed SSH/legacy guards cannot authorize bootstrap |
-| `test_snapshot_store_preserves_a_mismatched_local_database` | Durable/local mismatch stops before downloading over unsnapshotted state |
+| `test_restore_preserves_state_claimed_before_or_during_transfer` | Real migrated SQLite passes snapshot/bootstrap validation; preexisting mismatch blocks database transfer, late files/directories/WAL/SHM/journals stop promotion and preserve verified staging, clean recovery succeeds, and credentials are removed |
 | `test_snapshot_store_rejects_sidecars_before_transfer` | Restore and publish both reject live sidecars without transfer or deletion |
 | `test_snapshot_absence_requires_successful_listing` | Only proven empty/missing stores permit absence; listing failures, malformed stores, missing pointers, and failed/empty manifest downloads stop |
 | `test_publication_preserves_preexisting_replacement_staging` | Files, directories, symlinks, dangling symlinks, and SQLite sidecars at final local replacement staging stop publication before transport and remain untouched with canonical and unrelated state |
 | `test_publication_reconciles_transport` | Immutable objects and the latest pointer resume after disconnects before, during, or after upload, after rename, and during download; reruns do not repeat completed writes, retries are bounded, and permission errors, conflicting bytes, or unexpected pointer changes fail closed |
-| `test_latest_requires_round_trip_validation` | The actual publication function advances latest only after round-trip verification and application statistics succeed; checksum/statistics failures stop without retries, and late local replacement files or POSIX named pipes remain untouched without blocking even after pointer promotion |
+| `test_latest_requires_round_trip_validation` | Latest advances only after round-trip verification and application statistics succeed, with each object promoted once. Same-size database edits, directory replacement, independent WAL/SHM/journal arrivals, and conflicting staging stop local replacement without discarding evidence, even after pointer promotion |
 
 ### Container build context
 
@@ -459,7 +460,7 @@ Sources: [unit/test_readme_validation_workflow.py](unit/test_readme_validation_w
 | Test | Behavior protected |
 |---|---|
 | `test_python_ci_checks_lockfile_before_code_validation` | Frozen installs cannot silently hide a stale Python lockfile from CI |
-| `test_dependabot_uses_bun_for_the_site_lockfile` | Exactly one website update entry uses Bun with the existing Bun lockfile and no competing package-manager lockfiles |
+| `test_dependabot_uses_bun_and_groups_coupled_toolchains` | One website update entry owns the Bun lockfile; first-match version-update grouping keeps React/React DOM and their types, Next.js/ESLint, and CodeQL components together, respecting exclusions and dependency types |
 | `test_site_ci_pins_browser_runner_and_keeps_required_gates` | Explicit Ubuntu 24.04, one mandatory system-dependency install without inner timeouts/retries, then bounded browser downloads; frozen installation, full site checks, and Lighthouse remain mandatory |
 | `test_site_browser_install_retries_are_bounded_and_fail_closed` | Actual browser-only workflow shell with fake installers accepts immediate/eventual success, bounds retries, termination grace and backoffs, and fails after persistent errors, timeouts, or forced termination without network access |
 | `test_dependency_review_preserves_real_action_and_pull_request_validation` | Dependency review retains read-only permissions, the official action pinned to a full commit SHA without freezing its release, mandatory dispatch input, correct comparison refs, and unsuppressed high-severity failure |
@@ -502,7 +503,7 @@ Sources: [unit/test_docs.py](unit/test_docs.py), [unit/test_docs_lint.py](unit/t
 | `test_documentation_lint_preflight_fails_without_starting_a_process` | Missing Docker or a maintained document fails before launching containers |
 | `test_github_alerts_render_as_material_admonitions_without_changing_other_text` | Publication translates real alerts without corrupting ordinary prose |
 | `test_rendered_link_check_detects_missing_images_and_anchors` | Independently broken image and anchor cases fail validation; repairing each passes, while favicon drift and private-file leaks remain rejected |
-| `test_rendered_standalone_audio_is_rejected_and_missing_links_fail` | Standalone MP3s at the former soundtrack path, alternate paths, mixed-case extension, and private authoring path all fail publication; removed audio links also fail |
+| `test_rendered_standalone_audio_is_rejected_and_missing_links_fail` | Standalone MP3s at the former soundtrack path, with a mixed-case extension, or under private authoring paths all fail publication; removed audio links also fail |
 | `test_legacy_redirects_require_a_real_canonical_destination` | Redirects cannot be generated without real destination pages and point correctly across directories |
 | `test_legacy_redirects_point_directly_to_current_topic_guides` | Legacy mappings resolve directly to current guides, never redirect chains or overwritten canonical pages |
 | `test_public_staging_publishes_media_but_not_private_root_files` | Approved media/policies/favicon and UTF-8 README translations reach strict staging while private root files do not |
@@ -543,8 +544,8 @@ Sources: [http-cache.test.ts](../site/tests/unit/http-cache.test.ts), [listing-u
 |---|---|
 | `matches If-None-Match %j: %j` | Missing, empty, nonmatching, wildcard, strong, weak, and list validators follow conditional-GET semantics |
 | `accepts only the canonical HTTPS LinkedIn listing matching the job ID` | Stored links cannot use another ID, unsafe/noncanonical URL spellings, credentials, tracking, control characters, or invalid IDs |
-| `accepts canonical HTTP and HTTPS origins` | Local default and production origin are parsed as origins |
-| `rejects values that are unsafe or are not origins` | Userinfo, paths, queries, fragments, retired host, insecure production scheme, and alternate production ports fail |
+| `accepts canonical HTTP and HTTPS origins` | Local defaults, production, case-insensitive schemes, and IPv6 loopback remain usable origins |
+| `rejects values that are unsafe or are not origins` | Userinfo (including empty), repaired paths/controls/backslashes, empty or populated queries/fragments, retired-host aliases, insecure production schemes, and alternate production ports fail |
 
 ### Browser-local state
 
@@ -627,9 +628,10 @@ Sources: [opportunity-status.test.ts](../site/tests/unit/opportunity-status.test
 | `does not expose a non-public directory name through a release alias` | A numeric alias cannot leak a private resolved directory name |
 | `standalone startup preserves %s data paths after Next changes directory` | Default/relative/absolute runtime paths remain correct after standalone chdir and static assets remain available |
 | `Lighthouse resolves compatible Puppeteer imports without extract-zip` | Node resolves the same Puppeteer for Lighthouse's ESM and LHCI's CommonJS consumers, preserves connect/launch APIs, and cannot resolve the vulnerable archive extractor from the browser-management dependency |
+| `ESLint's process launcher preserves literal arguments and rejects unsafe batch input` | ESLint's actual cross-spawn consumer preserves native executable arguments; on Windows, newline-bearing batch input is rejected before execution against an owned temporary script |
 | `ESLint and Lighthouse reject oversized Zod collections before validating elements` | Actual consumer resolution preserves valid parsing and rejects a million-element constrained array without visiting elements or accumulating per-element errors; subprocess memory and time bounds contain vulnerable versions |
 | `Lighthouse's proxy dependency bounds malformed IPv6 parsing and preserves address bytes` | The SOCKS consumer retains valid IPv6 parsing and exact address bytes while a million-character malformed zone is rejected within a bounded subprocess, without network access |
-| `ESLint's scoped minimatch patch preserves legacy consumers and bounds pattern expansion` | TypeScript-ESLint resolves the patched named API and bounds adversarial pattern preprocessing, while legacy ESLint keeps its callable minimatch API in a memory/time-limited offline Node subprocess |
+| `ESLint's scoped minimatch patch preserves legacy consumers and bounds pattern expansion` | TypeScript-ESLint bounds adversarial preprocessing and long wildcard rows; escaped negation, comments, braces, and backslashes match only literal inputs in POSIX/Windows modes. Its brace-expansion consumer retains the named API while legacy ESLint keeps callable minimatch in a memory/time-limited offline Node subprocess |
 | `Ajv and Lighthouse preserve safe URI and query serialization with patched dependencies` | Actual Ajv and body-parser consumers preserve normal URI/query behavior without scheme promotion, path-equivalence confusion, or hostile comma-array serialization crashes |
 | `Lighthouse's FTP dependency keeps its CommonJS API and bounds malformed listing parsing` | The pinned security override preserves the consumer API, bounds pathological Unix listings, and parses MLSD facts named `__proto__` without crashing, in a timeout-limited subprocess without FTP access |
 

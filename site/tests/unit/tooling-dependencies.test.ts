@@ -38,6 +38,38 @@ test("Lighthouse resolves compatible Puppeteer imports without extract-zip", () 
   );
 }, 15_000);
 
+test("ESLint's process launcher preserves literal arguments and rejects unsafe batch input", () => {
+  assertNode(
+    String.raw`
+        const assert = require("node:assert/strict");
+        const {createRequire} = require("node:module");
+        const {mkdtempSync, writeFileSync, rmSync} = require("node:fs");
+        const {tmpdir} = require("node:os");
+        const path = require("node:path");
+        const fromEslint = createRequire(require.resolve("eslint"));
+        const spawn = fromEslint("cross-spawn");
+        const args = ['spaces and "quotes"', "&|<>^%!", "first\nsecond"];
+        const result = spawn.sync(process.execPath, [
+          "--eval", "process.stdout.write(JSON.stringify(process.argv.slice(1)))", "--", ...args,
+        ], {encoding: "utf8", timeout: 5000});
+        assert.equal(result.error ?? null, null);
+        assert.equal(result.status, 0, result.stderr);
+        assert.deepEqual(JSON.parse(result.stdout), args);
+        if (process.platform === "win32") {
+          const root = mkdtempSync(path.join(tmpdir(), "opportunities-batch-"));
+          try {
+            const batch = path.join(root, "fixture.cmd");
+            writeFileSync(batch, "@exit /b 0\r\n");
+            assert.throws(() => spawn.sync(batch, ["first\nsecond"]), TypeError);
+          } finally {
+            rmSync(root, {recursive: true, force: true});
+          }
+        }
+      `,
+    "--input-type=commonjs"
+  );
+}, 15_000);
+
 test("ESLint and Lighthouse reject oversized Zod collections before validating elements", () => {
   assertNode(
     String.raw`
@@ -93,10 +125,23 @@ test("ESLint's scoped minimatch patch preserves legacy consumers and bounds patt
         const assert = require("node:assert/strict");
         const {createRequire} = require("node:module");
         const fromEstree = createRequire(require.resolve("@typescript-eslint/typescript-estree"));
-        const {minimatch, Minimatch} = fromEstree("minimatch");
+        const {minimatch, Minimatch, escape} = fromEstree("minimatch");
         assert.equal(minimatch("src/example.ts", "**/*.ts", {dot: true}), true);
         assert.equal(minimatch("src/example.js", "**/*.ts", {dot: true}), false);
         new Minimatch("**/../".repeat(20) + "example.ts", {optimizationLevel: 2});
+        // A single row of wildcard segments must not trigger quadratic row merging.
+        new Minimatch(Array(32_000).fill("*").join("/"));
+        for (const options of [{}, {windowsPathsNoEscape: true, magicalBraces: true}]) {
+          for (const literal of ["!secret.txt", "#notes.md", "x{a,b}"]) {
+            const pattern = escape(literal, {...options, magicalBraces: true});
+            assert.equal(minimatch(literal, pattern, options), true);
+            assert.equal(minimatch("unrelated.txt", pattern, options), false);
+          }
+        }
+        // Backslashes are literal filename characters only in POSIX mode.
+        const escaped = escape("x\\*") + ".{js,ts}";
+        assert.equal(minimatch("x\\*.js", escaped, {platform: "linux"}), true);
+        assert.equal(minimatch("x\\anything.js", escaped, {platform: "linux"}), false);
         const fromEslint = createRequire(require.resolve("eslint"));
         const legacy = fromEslint("minimatch");
         assert.equal(typeof legacy, "function");

@@ -29,6 +29,7 @@ async def map_concurrently[Input, Output](
         for index, item in indexed_items:
             results[index] = await function(item)
 
+    # TaskGroup cancels and drains sibling workers before propagating a failure.
     async with asyncio.TaskGroup() as tasks:
         for _ in range(min(limit, len(items))):
             tasks.create_task(consume())

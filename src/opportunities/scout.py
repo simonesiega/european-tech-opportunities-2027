@@ -1,4 +1,4 @@
-"""Offline evidence assessment, reports, and approved batch preparation for Codex."""
+"""Offline evidence assessment, reports, and approved batch preparation."""
 
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ def availability_from_public_html(source_html: str) -> AvailabilityEvidence:
 
 
 class Candidate(BaseModel):
-    """Session-supplied facts; direct verification is an attestation, not an AI score."""
+    """Researcher-supplied facts with explicit verification attestations."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
     url: str

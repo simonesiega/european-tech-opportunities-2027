@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
 
 # Pin every external build image by digest to keep supply-chain inputs reproducible.
-FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb AS uv
 
 FROM python:3.15.2-slim-trixie@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928 AS opportunities
 
@@ -21,12 +21,17 @@ RUN apt-get update \
         apt=3.0.4 \
         gzip=1.13-1+deb13u1 \
         libapt-pkg7.0=3.0.4 \
+        libc-bin=2.41-12+deb13u5 \
+        libc6=2.41-12+deb13u5 \
+        liblzma5=5.8.1-1+deb13u2 \
         libpcre2-8-0=10.46-1~deb13u3 \
         libsqlite3-0=3.46.1-7+deb13u2 \
         libssl3t64=3.5.7-1~deb13u3 \
         libzstd1=1.5.7+dfsg-1+deb13u1 \
+        login.defs=1:4.17.4-2+deb13u1 \
         openssl=3.5.7-1~deb13u3 \
         openssl-provider-legacy=3.5.7-1~deb13u3 \
+        passwd=1:4.17.4-2+deb13u1 \
         perl-base=5.40.1-6+deb13u1 \
         zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
     && rm -rf /var/lib/apt/lists/*
@@ -62,7 +67,7 @@ CMD ["--help"]
 
 
 # Keep Bun and development dependencies out of the runtime image.
-FROM oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a AS site-deps
+FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS site-deps
 WORKDIR /app
 COPY site/package.json site/bun.lock ./
 RUN bun install --frozen-lockfile
@@ -99,11 +104,16 @@ RUN apt-get update \
         apt=3.0.4 \
         gzip=1.13-1+deb13u1 \
         libapt-pkg7.0=3.0.4 \
+        libc-bin=2.41-12+deb13u5 \
+        libc6=2.41-12+deb13u5 \
+        liblzma5=5.8.1-1+deb13u2 \
         libpcre2-8-0=10.46-1~deb13u3 \
         libsqlite3-0=3.46.1-7+deb13u2 \
         libssl3t64=3.5.7-1~deb13u3 \
         libzstd1=1.5.7+dfsg-1+deb13u1 \
+        login.defs=1:4.17.4-2+deb13u1 \
         openssl-provider-legacy=3.5.7-1~deb13u3 \
+        passwd=1:4.17.4-2+deb13u1 \
         perl-base=5.40.1-6+deb13u1 \
         zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
     && rm -rf /var/lib/apt/lists/* \
