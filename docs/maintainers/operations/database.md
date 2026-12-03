@@ -220,6 +220,8 @@ A source denial stops new requests, including details not yet started for an in-
 
 ## Timestamp invariants
 
+Timestamp inputs are normalized to UTC. Offsets that would move them outside years 1–9999 are rejected.
+
 Concurrent searches may finish out of order.
 
 Persistence orders concurrently fetched search outcomes by finish time and ignores observations older than a job's latest observation or material state change. Individual detail pages may be fetched long before a search finishes, so both accepted jobs and explicit 404 evidence use that search's start time as a conservative observation lower bound. A late finish cannot make old detail evidence reopen a job or advance a 404 confirmation over a newer valid observation. Timestamp updates are monotonic:

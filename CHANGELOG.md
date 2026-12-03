@@ -21,6 +21,7 @@ All notable changes to European Tech Opportunities 2027 are documented in this f
 
 ### Fixed
 
+- Reject timestamps whose UTC conversion overflows with normal validation errors instead of unhandled exceptions; invalid manual batches leave SQLite unchanged.
 - Check Dependency Review's official action identity and full immutable SHA without hardcoding a release in its regression test, allowing dependency updates while retaining mandatory security checks.
 - Separate mandatory Playwright system dependency installation from bounded browser-download retries so a timed-out sudo-owned APT process cannot block later attempts.
 - Configure Dependabot's website ecosystem as Bun so it can update the existing `bun.lock`, and group coupled React, Next.js, and CodeQL version updates to avoid incompatible partial upgrades.

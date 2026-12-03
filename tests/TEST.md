@@ -73,10 +73,10 @@ Source: [integration/test_cli.py](integration/test_cli.py).
 | `test_unknown_search_is_rejected_without_network` | Mistyped/disabled search selection fails before source access |
 | `test_add_job_persists_and_renders_without_authorization_or_network` | Offline manual insertion validates identity and offset timestamps, renders public projections, and invents no collection history |
 | `test_add_job_reports_persisted_changes_without_rendering` | Added, updated, and unchanged messages agree with real persisted rows; repeated writes keep one identity and create no projections or collection runs |
-| `test_add_job_rejects_invalid_input` | Unsafe URLs, unsupported values, policy conflicts, ambiguous/future timestamps, and oversized text fail before writes without echoing private input |
+| `test_add_job_rejects_invalid_input` | Unsafe URLs, unsupported values, policy conflicts, ambiguous/future or UTC-overflowing timestamps, and oversized text fail before writes without tracebacks or private input |
 | `test_add_jobs_persists_three_and_renders_without_network` | A reviewed batch is persisted and published offline with correct counts and no invented collection history |
 | `test_add_jobs_no_render_only_updates_sqlite` | Batch insertion honors the SQLite-only mode |
-| `test_add_jobs_rejects_bad_batch_before_writing` | Empty/oversized batches, invalid later rows, unknown/missing fields, duplicate IDs/JSON keys, types, timestamps, nesting, and size limits reject the whole input without writes |
+| `test_add_jobs_rejects_bad_batch_before_writing` | Empty/oversized batches, invalid later rows (including UTC conversion overflow), unknown/missing fields, duplicate IDs/JSON keys, types, timestamps, nesting, and size limits reject the whole input without writes |
 
 ### README projection
 
@@ -201,7 +201,8 @@ Sources: [unit/test_config.py](unit/test_config.py), [unit/test_models.py](unit/
 | `test_discovered_job_normalizes_required_text_without_losing_unicode` | Required text decodes entities, collapses whitespace, and retains Unicode instead of merely satisfying string types |
 | `test_raw_job_rejects_non_string_locations` | Malformed location items cannot cross the parser-model boundary |
 | `test_job_models_canonicalize_listing_urls_consistently` | Raw and discovered models strip tracking and normalize the same identity URL |
-| `test_job_models_normalize_timestamps_to_utc` | Raw, discovered, and stored posting/lifecycle fields normalize naive, UTC, and positive/negative offset evidence to actual UTC, preserving microseconds across date boundaries; instant equality alone is insufficient |
+| `test_job_models_normalize_timestamps_to_utc` | Raw, discovered, and stored posting/lifecycle fields normalize naive, UTC, and positive/negative offset evidence to actual UTC, preserving microseconds and the inclusive year boundaries; instant equality alone is insufficient |
+| `test_job_models_reject_unrepresentable_utc_timestamps` | Offset underflow/overflow produces a validation error on exactly the affected posting or lifecycle field across raw, discovered, and stored models, never an uncaught conversion exception |
 | `test_public_url_canonicalization_removes_tracking_and_normalizes_host` | Tracking/fragments/default ports are removed while meaningful query parameters retain deterministic order |
 | `test_public_url_canonicalization_rejects_unsafe_targets` | Non-HTTPS, local/internal, malformed-host, and script URLs are rejected |
 | `test_linkedin_listing_url_must_match_the_canonical_job_id` | Safe-looking links with another job's ID cannot be persisted as the listing URL |
