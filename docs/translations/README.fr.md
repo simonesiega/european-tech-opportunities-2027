@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>Dernière collecte réussie : 29 novembre 2026 à 15 h 05 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Offres%20actives-758-2563eb?style=for-the-badge" alt="Offres actives : 758" />
+  <img src="https://img.shields.io/badge/Offres%20actives-757-2563eb?style=for-the-badge" alt="Offres actives : 757" />
   <img src="https://img.shields.io/badge/Stages-396-16a34a?style=for-the-badge" alt="Stages : 396" />
-  <img src="https://img.shields.io/badge/New%20Grad-362-9333ea?style=for-the-badge" alt="Offres New Grad : 362" />
+  <img src="https://img.shields.io/badge/New%20Grad-361-9333ea?style=for-the-badge" alt="Offres New Grad : 361" />
 </p>
-<!-- Public directory state v1 sha256: 274cfd841966bc8c580dea5f337478bbb0b629c5f0f19ac64e1b5446ac5a04d1 -->
+<!-- Public directory state v1 sha256: 21adea61d4074f1c24c9af073d09a6866e7e1e1056a27748956dfc0a931c75a1 -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Pourquoi ce projet ?
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 ## Dernières offres
 
 <!-- BEGIN OPPORTUNITIES -->
-**Offres actives :** 758 (Stages : 396 · New Grad : 362)<br>
+**Offres actives :** 757 (Stages : 396 · New Grad : 361)<br>
 **Dernière collecte réussie :** 29 novembre 2026 à 15 h 05 UTC
 
 Consultez et filtrez l’ensemble des offres sur **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
 ### Dernières offres New Grad
 
-5 offres parmi les 362 offres New Grad actives, classées par date de première observation, de la plus récente à la plus ancienne :
+5 offres parmi les 361 offres New Grad actives, classées par date de première observation, de la plus récente à la plus ancienne :
 
 | Entreprise | Intitulé du poste | Localisation | Annonce |
 |---|---|---|---|

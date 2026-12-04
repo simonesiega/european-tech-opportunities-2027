@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>Last successful collection: November 29, 2026 at 15:05 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Total%20opportunities-758-2563eb?style=for-the-badge" alt="Total opportunities: 758" />
+  <img src="https://img.shields.io/badge/Total%20opportunities-757-2563eb?style=for-the-badge" alt="Total opportunities: 757" />
   <img src="https://img.shields.io/badge/Internships-396-16a34a?style=for-the-badge" alt="Internships: 396" />
-  <img src="https://img.shields.io/badge/New%20Grad-362-9333ea?style=for-the-badge" alt="New Grad opportunities: 362" />
+  <img src="https://img.shields.io/badge/New%20Grad-361-9333ea?style=for-the-badge" alt="New Grad opportunities: 361" />
 </p>
-<!-- Public directory state v1 sha256: 274cfd841966bc8c580dea5f337478bbb0b629c5f0f19ac64e1b5446ac5a04d1 -->
+<!-- Public directory state v1 sha256: 21adea61d4074f1c24c9af073d09a6866e7e1e1056a27748956dfc0a931c75a1 -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Why this?
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 ## Latest opportunities
 
 <!-- BEGIN OPPORTUNITIES -->
-**Open opportunities:** 758 (Internships: 396 · New Grad: 362)<br>
+**Open opportunities:** 757 (Internships: 396 · New Grad: 361)<br>
 **Last successful collection:** November 29, 2026 at 15:05 UTC
 
 Browse and filter the complete directory at **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
 ### Latest New Grad opportunities
 
-Showing 5 of 362 open New Grad opportunities, newest first by first-seen time:
+Showing 5 of 361 open New Grad opportunities, newest first by first-seen time:
 
 | Company | Title | Location | Listing |
 |---|---|---|---|
