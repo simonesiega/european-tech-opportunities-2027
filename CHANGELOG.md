@@ -12,7 +12,8 @@ All notable changes to European Tech Opportunities 2027 are documented in this f
 
 ### Changed
 
-- Update Python, website, Actions, and Docker dependencies; align uv on `0.13.12` in CI and images, and retain TypeScript `5.9.3` until compiler-API consumers support TypeScript 7.
+- Update Python, website, Actions, and Docker dependencies; align uv on `0.13.13` and Bun on `1.4.5` in CI, package metadata, and images, and retain TypeScript `5.9.3` until compiler-API consumers support TypeScript 7.
+- Refresh SQLAlchemy and certificate-bundle patches, and update the PostCSS override to `8.5.34` so it no longer defeats dependency updates.
 - Update README traffic figures to 50K+ page views, 10K+ users, and 20K+ visits across all six languages.
 - Make default Compose pipeline startup show help instead of upgrading SQLite; migrations remain explicit maintenance commands.
 - Run scheduled full updates every three UTC days with a fixed cadence across month boundaries; retain additional manual updates for busy hiring periods and keep source-access safeguards unchanged.
@@ -56,6 +57,8 @@ All notable changes to European Tech Opportunities 2027 are documented in this f
 
 ### Security
 
+- Patch minimatch shared-cache poisoning and remove Lighthouse CLI's obsolete `rimraf`/`glob` chain through a scoped Chrome launcher update, preserving Node.js 22.13 compatibility and bounded consumer regressions.
+- Pin Debian `libc6` and `libc-bin` to `2.41-12+deb13u6` in both production images to fix CVE-2026-136270 without weakening vulnerability checks.
 - Apply available Debian glibc, shadow, and XZ security fixes in both production images, including lower-severity findings outside the high/critical CI gate.
 - Preserve snapshot outputs and restore targets claimed after preflight; recheck SQLite sidecars before promotion, and refuse local replacement if canonical database bytes or file type change during publication.
 - Patch Windows batch-argument injection in `cross-spawn`, automatic-pong memory exhaustion in both `ws` release lines, and minimatch wildcard compilation and literal escaping; keep brace expansion compatible with each consumer.

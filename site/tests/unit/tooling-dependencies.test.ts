@@ -38,6 +38,28 @@ test("Lighthouse resolves compatible Puppeteer imports without extract-zip", () 
   );
 }, 15_000);
 
+test("Lighthouse's CLI launcher preserves Chrome discovery without legacy glob", () => {
+  assertNode(
+    String.raw`
+        const assert = require("node:assert/strict");
+        const {createRequire} = require("node:module");
+        const fromCli = createRequire(require.resolve("@lhci/cli/package.json"));
+        const entry = fromCli.resolve("chrome-launcher");
+        const {Launcher, launch} = fromCli("chrome-launcher");
+        assert.equal(typeof launch, "function");
+        assert.equal(typeof Launcher.getInstallations, "function");
+        assert.ok(Array.isArray(Launcher.defaultFlags()));
+        const {determineChromePath} = fromCli("@lhci/cli/src/utils.js");
+        assert.equal(determineChromePath({chromePath: "synthetic-chrome"}), "synthetic-chrome");
+        const fromLauncher = createRequire(entry);
+        for (const removed of ["glob", "rimraf"]) {
+          assert.throws(() => fromLauncher.resolve(removed), {code: "MODULE_NOT_FOUND"});
+        }
+      `,
+    "--input-type=commonjs"
+  );
+}, 15_000);
+
 test("ESLint's process launcher preserves literal arguments and rejects unsafe batch input", () => {
   assertNode(
     String.raw`
@@ -128,6 +150,11 @@ test("ESLint's scoped minimatch patch preserves legacy consumers and bounds patt
         const {minimatch, Minimatch, escape} = fromEstree("minimatch");
         assert.equal(minimatch("src/example.ts", "**/*.ts", {dot: true}), true);
         assert.equal(minimatch("src/example.js", "**/*.ts", {dot: true}), false);
+        const smuggled = JSON.parse('{"__proto__":{"nocase":true}}');
+        minimatch("CACHE.TXT", "cache.txt", smuggled);
+        assert.equal(minimatch("CACHE.TXT", "cache.txt"), false);
+        assert.equal(minimatch("OTHER.TXT", "other.txt"), false);
+        assert.equal(minimatch("CACHE.TXT", "cache.txt", {nocase: true}), true);
         new Minimatch("**/../".repeat(20) + "example.ts", {optimizationLevel: 2});
         // A single row of wildcard segments must not trigger quadratic row merging.
         new Minimatch(Array(32_000).fill("*").join("/"));

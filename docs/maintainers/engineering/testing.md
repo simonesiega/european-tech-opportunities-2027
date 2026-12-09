@@ -142,11 +142,12 @@ CodeQL, Gitleaks, Dependency Review and Scorecard have distinct roles in [Automa
 | `ip-address` | `10.7.4`; [malformed IPv6 denial of service](https://github.com/advisories/GHSA-rxp7-6hxx-x8q5) | Preserve SOCKS's exact IPv6 byte API and bound malformed zone parsing without network access |
 | `body-parser` | `1.20.9`; [crash on compressed requests with trailing bytes](https://github.com/advisories/GHSA-27r3-jxmh-p828) | Keep Express on the compatible 1.x API, not 2.x |
 | `fast-uri`, `qs` | `3.1.9`, `6.16.1`; URI normalization and comma-array serialization fixes | Exercise actual Ajv and body-parser consumers with safe and malformed inputs |
-| `minimatch` | `11.0.8`; fixes [pattern preprocessing](https://github.com/advisories/GHSA-g3hv-75wg-m249), [quadratic wildcard-row compilation](https://github.com/advisories/GHSA-cf2h-pxjq-68xw), and [literal escaping](https://github.com/advisories/GHSA-c859-jr93-m5j4) | Scope to `@typescript-eslint/typescript-estree`; preserve brace expansion and literal matching. Legacy ESLint requires callable v3 and must not receive v11. |
+| `minimatch` | `11.0.12`; fixes [pattern preprocessing](https://github.com/advisories/GHSA-g3hv-75wg-m249), [quadratic wildcard-row compilation](https://github.com/advisories/GHSA-cf2h-pxjq-68xw), [literal escaping](https://github.com/advisories/GHSA-c859-jr93-m5j4), and [shared-cache poisoning](https://github.com/advisories/GHSA-3924-r96c-gp9w) | Scope to `@typescript-eslint/typescript-estree`; preserve brace expansion, literal matching, and independent case-sensitive cache decisions. Legacy ESLint requires callable v3 and must not receive v11. |
+| `chrome-launcher` | `1.2.1`, scoped to `@lhci/cli`; removes the obsolete `rimraf`/`glob` chain affected by [ignore-pattern bypass](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) | Preserve LHCI's CommonJS Chrome discovery on Node.js 22.13.1 and the full Lighthouse gate; do not override legacy `glob` with an incompatible major version. |
 
 The consumer tests use timeout-limited Node subprocesses, with memory limits for oversized-input cases. Keep using installed Chromium through `CHROME_PATH`: LHCI's optional `puppeteerScript` discovery assumes the older synchronous `executablePath` API and needs review before enabling it. If `extract-zip` remains resolvable, recreate only `site/node_modules` with a frozen install.
 
-The nested minimatch override uses Bun lockfile format 3. Use pinned Bun `1.4.3` or the Dockerfile's `1.4.5`, not an older version that cannot read it.
+The nested overrides use Bun lockfile format 3. Use Bun `1.4.5`, pinned consistently in package metadata, CI, and Docker, not an older version that cannot read it.
 
 ### Benchmarks
 
