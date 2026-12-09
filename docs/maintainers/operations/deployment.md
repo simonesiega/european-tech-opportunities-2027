@@ -44,6 +44,8 @@ The Compose services also drop all Linux capabilities and set `no-new-privileges
 
 The images use committed lockfiles and digest-pinned bases. Both Debian runtimes apply exact security-package pins for APT, glibc, gzip, PCRE2, SQLite, OpenSSL, Perl, shadow, XZ, zlib, and Zstandard, including lower-severity fixes outside the high/critical CI gate. The `Dockerfile` lists every pinned package and version.
 
+The glibc packages `libc6` and `libc-bin` are pinned together to `2.41-12+deb13u6` for [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270).
+
 Keep each pin until the base image includes its fix. Review the pins when updating a base digest; an unavailable exact version intentionally fails the build rather than falling back.
 
 ## Build images

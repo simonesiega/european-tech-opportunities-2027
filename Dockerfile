@@ -21,8 +21,8 @@ RUN apt-get update \
         apt=3.0.4 \
         gzip=1.13-1+deb13u1 \
         libapt-pkg7.0=3.0.4 \
-        libc-bin=2.41-12+deb13u5 \
-        libc6=2.41-12+deb13u5 \
+        libc-bin=2.41-12+deb13u6 \
+        libc6=2.41-12+deb13u6 \
         liblzma5=5.8.1-1+deb13u2 \
         libpcre2-8-0=10.46-1~deb13u3 \
         libsqlite3-0=3.46.1-7+deb13u2 \
@@ -104,8 +104,8 @@ RUN apt-get update \
         apt=3.0.4 \
         gzip=1.13-1+deb13u1 \
         libapt-pkg7.0=3.0.4 \
-        libc-bin=2.41-12+deb13u5 \
-        libc6=2.41-12+deb13u5 \
+        libc-bin=2.41-12+deb13u6 \
+        libc6=2.41-12+deb13u6 \
         liblzma5=5.8.1-1+deb13u2 \
         libpcre2-8-0=10.46-1~deb13u3 \
         libsqlite3-0=3.46.1-7+deb13u2 \

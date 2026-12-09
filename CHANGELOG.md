@@ -56,6 +56,7 @@ All notable changes to European Tech Opportunities 2027 are documented in this f
 
 ### Security
 
+- Pin Debian `libc6` and `libc-bin` to `2.41-12+deb13u6` in both production images to fix CVE-2026-136270 without weakening vulnerability checks.
 - Apply available Debian glibc, shadow, and XZ security fixes in both production images, including lower-severity findings outside the high/critical CI gate.
 - Preserve snapshot outputs and restore targets claimed after preflight; recheck SQLite sidecars before promotion, and refuse local replacement if canonical database bytes or file type change during publication.
 - Patch Windows batch-argument injection in `cross-spawn`, automatic-pong memory exhaustion in both `ws` release lines, and minimatch wildcard compilation and literal escaping; keep brace expansion compatible with each consumer.
