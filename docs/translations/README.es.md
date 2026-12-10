@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>Última recopilación realizada con éxito: 29 de noviembre de 2026 a las 15:05 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Ofertas%20activas-757-2563eb?style=for-the-badge" alt="Ofertas activas: 757" />
-  <img src="https://img.shields.io/badge/Pr%C3%A1cticas-396-16a34a?style=for-the-badge" alt="Prácticas: 396" />
-  <img src="https://img.shields.io/badge/New%20Grad-361-9333ea?style=for-the-badge" alt="Puestos New Grad: 361" />
+  <img src="https://img.shields.io/badge/Ofertas%20activas-750-2563eb?style=for-the-badge" alt="Ofertas activas: 750" />
+  <img src="https://img.shields.io/badge/Pr%C3%A1cticas-392-16a34a?style=for-the-badge" alt="Prácticas: 392" />
+  <img src="https://img.shields.io/badge/New%20Grad-358-9333ea?style=for-the-badge" alt="Puestos New Grad: 358" />
 </p>
-<!-- Public directory state v1 sha256: 21adea61d4074f1c24c9af073d09a6866e7e1e1056a27748956dfc0a931c75a1 -->
+<!-- Public directory state v1 sha256: 2364046873d380861347b109b69fceaae920b8b5fade0092601e4899969af5a6 -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## ¿Por qué este proyecto?
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 ## Últimas oportunidades
 
 <!-- BEGIN OPPORTUNITIES -->
-**Ofertas activas:** 757 (Prácticas: 396 · New Grad: 361)<br>
+**Ofertas activas:** 750 (Prácticas: 392 · New Grad: 358)<br>
 **Última recopilación realizada con éxito:** 29 de noviembre de 2026 a las 15:05 UTC
 
 Consulta y filtra todas las oportunidades en **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
 ### Últimas ofertas New Grad
 
-5 de 361 puestos New Grad activos, ordenados por fecha del primer registro, del más reciente al más antiguo:
+5 de 358 puestos New Grad activos, ordenados por fecha del primer registro, del más reciente al más antiguo:
 
 | Empresa | Puesto | Ubicación | Anuncio |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Consulta y filtra todas las oportunidades en **[https://techopportunities.eu/](h
 
 ### Últimas ofertas de prácticas
 
-5 de 396 prácticas activas, ordenadas por fecha del primer registro, de la más reciente a la más antigua:
+5 de 392 prácticas activas, ordenadas por fecha del primer registro, de la más reciente a la más antigua:
 
 | Empresa | Puesto | Ubicación | Anuncio |
 |---|---|---|---|
