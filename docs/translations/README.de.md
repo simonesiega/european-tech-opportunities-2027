@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>Letzte erfolgreiche Datenerfassung: 29. November 2026 um 15:05 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Offene%20Stellen-757-2563eb?style=for-the-badge" alt="Offene Stellen: 757" />
-  <img src="https://img.shields.io/badge/Praktika-396-16a34a?style=for-the-badge" alt="Praktika: 396" />
-  <img src="https://img.shields.io/badge/New%20Grad-361-9333ea?style=for-the-badge" alt="New-Grad-Stellen: 361" />
+  <img src="https://img.shields.io/badge/Offene%20Stellen-750-2563eb?style=for-the-badge" alt="Offene Stellen: 750" />
+  <img src="https://img.shields.io/badge/Praktika-392-16a34a?style=for-the-badge" alt="Praktika: 392" />
+  <img src="https://img.shields.io/badge/New%20Grad-358-9333ea?style=for-the-badge" alt="New-Grad-Stellen: 358" />
 </p>
-<!-- Public directory state v1 sha256: 21adea61d4074f1c24c9af073d09a6866e7e1e1056a27748956dfc0a931c75a1 -->
+<!-- Public directory state v1 sha256: 2364046873d380861347b109b69fceaae920b8b5fade0092601e4899969af5a6 -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Warum dieses Projekt?
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 ## Neueste Stellenangebote
 
 <!-- BEGIN OPPORTUNITIES -->
-**Offene Stellen:** 757 (Praktika: 396 · New Grad: 361)<br>
+**Offene Stellen:** 750 (Praktika: 392 · New Grad: 358)<br>
 **Letzte erfolgreiche Datenerfassung:** 29. November 2026 um 15:05 UTC
 
 Alle Stellenangebote findest du mit Such- und Filtermöglichkeiten unter **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
 ### Neueste New-Grad-Stellen
 
-5 von 361 offenen New-Grad-Angeboten, nach dem Zeitpunkt der ersten Erfassung sortiert, neueste zuerst:
+5 von 358 offenen New-Grad-Angeboten, nach dem Zeitpunkt der ersten Erfassung sortiert, neueste zuerst:
 
 | Unternehmen | Position | Standort | Anzeige |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Alle Stellenangebote findest du mit Such- und Filtermöglichkeiten unter **[http
 
 ### Neueste Praktika
 
-5 von 396 offenen Praktika, nach dem Zeitpunkt der ersten Erfassung sortiert, neueste zuerst:
+5 von 392 offenen Praktika, nach dem Zeitpunkt der ersten Erfassung sortiert, neueste zuerst:
 
 | Unternehmen | Position | Standort | Anzeige |
 |---|---|---|---|
