@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>Ultima raccolta completata con successo: 29 novembre 2026 alle 15:05 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Offerte%20attive-734-2563eb?style=for-the-badge" alt="Offerte attive: 734" />
-  <img src="https://img.shields.io/badge/Tirocini-387-16a34a?style=for-the-badge" alt="Tirocini: 387" />
-  <img src="https://img.shields.io/badge/New%20Grad-347-9333ea?style=for-the-badge" alt="Posizioni New Grad: 347" />
+  <img src="https://img.shields.io/badge/Offerte%20attive-710-2563eb?style=for-the-badge" alt="Offerte attive: 710" />
+  <img src="https://img.shields.io/badge/Tirocini-380-16a34a?style=for-the-badge" alt="Tirocini: 380" />
+  <img src="https://img.shields.io/badge/New%20Grad-330-9333ea?style=for-the-badge" alt="Posizioni New Grad: 330" />
 </p>
-<!-- Public directory state v1 sha256: ba72289ff1fbde0ceda72c4fef9fd3163d9c7604586cc9f45b2db5f1bae8f37a -->
+<!-- Public directory state v1 sha256: 1c8a45ea755e95785488116338ff0525034c162f92abbd8fa1a0f35be75f957d -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Perché questo progetto?
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 ## Ultime opportunità
 
 <!-- BEGIN OPPORTUNITIES -->
-**Offerte aperte:** 734 (Tirocini: 387 · New Grad: 347)<br>
+**Offerte aperte:** 710 (Tirocini: 380 · New Grad: 330)<br>
 **Ultima raccolta completata con successo:** 29 novembre 2026 alle 15:05 UTC
 
 Consulta e filtra tutte le offerte su **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
 ### Ultime offerte New Grad
 
-5 offerte New Grad su 347 ancora aperte, ordinate dalla data di prima rilevazione più recente:
+5 offerte New Grad su 330 ancora aperte, ordinate dalla data di prima rilevazione più recente:
 
 | Azienda | Posizione | Località | Annuncio |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Consulta e filtra tutte le offerte su **[https://techopportunities.eu/](https://
 
 ### Ultimi tirocini
 
-5 tirocini su 387 ancora aperti, ordinati dalla data di prima rilevazione più recente:
+5 tirocini su 380 ancora aperti, ordinati dalla data di prima rilevazione più recente:
 
 | Azienda | Posizione | Località | Annuncio |
 |---|---|---|---|
