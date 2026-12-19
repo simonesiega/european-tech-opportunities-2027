@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>Dernière collecte réussie : 29 novembre 2026 à 15 h 05 UTC</strong><br>
-  <img src="https://img.shields.io/badge/Offres%20actives-734-2563eb?style=for-the-badge" alt="Offres actives : 734" />
-  <img src="https://img.shields.io/badge/Stages-387-16a34a?style=for-the-badge" alt="Stages : 387" />
-  <img src="https://img.shields.io/badge/New%20Grad-347-9333ea?style=for-the-badge" alt="Offres New Grad : 347" />
+  <img src="https://img.shields.io/badge/Offres%20actives-710-2563eb?style=for-the-badge" alt="Offres actives : 710" />
+  <img src="https://img.shields.io/badge/Stages-380-16a34a?style=for-the-badge" alt="Stages : 380" />
+  <img src="https://img.shields.io/badge/New%20Grad-330-9333ea?style=for-the-badge" alt="Offres New Grad : 330" />
 </p>
-<!-- Public directory state v1 sha256: ba72289ff1fbde0ceda72c4fef9fd3163d9c7604586cc9f45b2db5f1bae8f37a -->
+<!-- Public directory state v1 sha256: 1c8a45ea755e95785488116338ff0525034c162f92abbd8fa1a0f35be75f957d -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Pourquoi ce projet ?
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 ## Dernières offres
 
 <!-- BEGIN OPPORTUNITIES -->
-**Offres actives :** 734 (Stages : 387 · New Grad : 347)<br>
+**Offres actives :** 710 (Stages : 380 · New Grad : 330)<br>
 **Dernière collecte réussie :** 29 novembre 2026 à 15 h 05 UTC
 
 Consultez et filtrez l’ensemble des offres sur **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
 ### Dernières offres New Grad
 
-5 offres parmi les 347 offres New Grad actives, classées par date de première observation, de la plus récente à la plus ancienne :
+5 offres parmi les 330 offres New Grad actives, classées par date de première observation, de la plus récente à la plus ancienne :
 
 | Entreprise | Intitulé du poste | Localisation | Annonce |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Consultez et filtrez l’ensemble des offres sur **[https://techopportunities.eu
 
 ### Derniers stages
 
-5 offres parmi les 387 stages actifs, classées par date de première observation, de la plus récente à la plus ancienne :
+5 offres parmi les 380 stages actifs, classées par date de première observation, de la plus récente à la plus ancienne :
 
 | Entreprise | Intitulé du poste | Localisation | Annonce |
 |---|---|---|---|

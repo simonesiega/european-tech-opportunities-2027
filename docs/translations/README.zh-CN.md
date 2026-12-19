@@ -27,11 +27,11 @@
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
   <strong>最近一次成功采集：2026 年 11 月 29 日 15:05（UTC）</strong><br>
-  <img src="https://img.shields.io/badge/%E5%9C%A8%E6%8B%9B%E8%81%8C%E4%BD%8D-734-2563eb?style=for-the-badge" alt="在招职位总数：734" />
-  <img src="https://img.shields.io/badge/%E5%AE%9E%E4%B9%A0%E5%B2%97%E4%BD%8D-387-16a34a?style=for-the-badge" alt="实习岗位：387" />
-  <img src="https://img.shields.io/badge/%E5%BA%94%E5%B1%8A%E7%94%9F%E5%B2%97%E4%BD%8D-347-9333ea?style=for-the-badge" alt="应届生岗位：347" />
+  <img src="https://img.shields.io/badge/%E5%9C%A8%E6%8B%9B%E8%81%8C%E4%BD%8D-710-2563eb?style=for-the-badge" alt="在招职位总数：710" />
+  <img src="https://img.shields.io/badge/%E5%AE%9E%E4%B9%A0%E5%B2%97%E4%BD%8D-380-16a34a?style=for-the-badge" alt="实习岗位：380" />
+  <img src="https://img.shields.io/badge/%E5%BA%94%E5%B1%8A%E7%94%9F%E5%B2%97%E4%BD%8D-330-9333ea?style=for-the-badge" alt="应届生岗位：330" />
 </p>
-<!-- Public directory state v1 sha256: ba72289ff1fbde0ceda72c4fef9fd3163d9c7604586cc9f45b2db5f1bae8f37a -->
+<!-- Public directory state v1 sha256: 1c8a45ea755e95785488116338ff0525034c162f92abbd8fa1a0f35be75f957d -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## 为什么做这个项目？
@@ -57,14 +57,14 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 ## 最新机会
 
 <!-- BEGIN OPPORTUNITIES -->
-**在招职位：** 734（实习：387 · New Grad：347）<br>
+**在招职位：** 710（实习：380 · New Grad：330）<br>
 **最近一次成功采集：** 2026 年 11 月 29 日 15:05（UTC）
 
 前往 **[https://techopportunities.eu/](https://techopportunities.eu/)** 浏览和筛选完整的职位目录。
 
 ### 最新 New Grad 职位
 
-以下展示 347 个在招 New Grad 职位中的 5 个，按首次记录时间从新到旧排序：
+以下展示 330 个在招 New Grad 职位中的 5 个，按首次记录时间从新到旧排序：
 
 | 公司 | 职位名称 | 地点 | 原始公告 |
 |---|---|---|---|
@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 
 ### 最新实习岗位
 
-以下展示 387 个在招实习岗位中的 5 个，按首次记录时间从新到旧排序：
+以下展示 380 个在招实习岗位中的 5 个，按首次记录时间从新到旧排序：
 
 | 公司 | 职位名称 | 地点 | 原始公告 |
 |---|---|---|---|
