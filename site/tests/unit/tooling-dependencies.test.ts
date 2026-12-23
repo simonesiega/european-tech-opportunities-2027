@@ -1,6 +1,8 @@
 import {expect, test} from "bun:test";
 import {spawnSync} from "node:child_process";
+import {createRequire} from "node:module";
 import {fileURLToPath} from "node:url";
+import {devDependencies} from "../../package.json";
 
 function assertNode(source: string, ...flags: string[]): void {
   // Exercise Node's loaders and bound vulnerable consumers without stalling Bun.
@@ -12,6 +14,20 @@ function assertNode(source: string, ...flags: string[]): void {
   expect(result.error).toBeUndefined();
   expect(result.status, result.stderr).toBe(0);
 }
+
+test("Next.js and Tailwind resolve the requested PostCSS and escape closing style tags", () => {
+  const fromSite = createRequire(import.meta.url);
+  for (const consumer of ["next", "@tailwindcss/postcss"]) {
+    const fromConsumer = createRequire(fromSite.resolve(consumer));
+    const postcss: typeof import("postcss").default = fromConsumer("postcss");
+    const processor = postcss();
+    expect(Bun.semver.satisfies(processor.version, devDependencies.postcss)).toBe(true);
+    const input = 'a{content:"</style>"}';
+    const result = processor.process(input, {from: "input.css", map: {inline: false}});
+    expect(result.css).not.toMatch(/<\/style>/i);
+    expect(result.map.toJSON().sourcesContent).toEqual([input]);
+  }
+});
 
 test("Lighthouse resolves compatible Puppeteer imports without extract-zip", () => {
   assertNode(

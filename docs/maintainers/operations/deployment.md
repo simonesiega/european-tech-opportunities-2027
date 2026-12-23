@@ -28,10 +28,10 @@ The root `Dockerfile` is the executable source of truth for image versions and p
 
 | Target | Final runtime | Responsibility |
 |---|---|---|
-| `opportunities` | Python 3.15.2 on Debian 13 slim | CLI commands, migrations, collection, validation, and generated-document rendering |
-| `site` | Node.js 26 on Debian 13 slim with Next.js standalone output | Read-only website server on port `3000` |
+| `opportunities` | Python 3.15.3 on Debian 13 slim | CLI commands, migrations, collection, validation, and generated-document rendering |
+| `site` | Node.js 26.15.1 on Debian 13 slim with Next.js standalone output | Read-only website server on port `3000` |
 
-Disposable build stages use the digest-pinned `uv` 0.13.13 image, Bun 1.4.5 on Alpine, and Node.js 26 on Alpine. Package-manager binaries are omitted from the final images: the pipeline invokes the installed console script directly, and the website runtime omits npm.
+Disposable build stages use the digest-pinned `uv` 0.14.0 image, Bun 1.4.5 on Alpine, and Node.js 26.15.1 on Alpine. Package-manager binaries are omitted from the final images: the pipeline invokes the installed console script directly, and the website runtime omits npm.
 
 Both final images run as an unprivileged user:
 
@@ -42,11 +42,9 @@ GID 10001
 
 The Compose services also drop all Linux capabilities and set `no-new-privileges`.
 
-The images use committed lockfiles and digest-pinned bases. Both Debian runtimes apply exact security-package pins for APT, glibc, gzip, PCRE2, SQLite, OpenSSL, Perl, shadow, XZ, zlib, and Zstandard, including lower-severity fixes outside the high/critical CI gate. The `Dockerfile` lists every pinned package and version.
+The images use committed lockfiles and digest-pinned bases. Both Debian bases already include the required security fixes, including shadow (`login.defs` and `passwd`) and glibc (`libc6` and `libc-bin`). Builds do not depend on older package versions remaining available from Debian mirrors.
 
-The glibc packages `libc6` and `libc-bin` are pinned together to `2.41-12+deb13u6` for [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270).
-
-Keep each pin until the base image includes its fix. Review the pins when updating a base digest; an unavailable exact version intentionally fails the build rather than falling back.
+When refreshing a base digest, compare its package versions with the previous image and scan both final targets. If a security fix is missing from a base, pin the exact package upgrade in the `Dockerfile` until the base includes it. Never fall back to an unpinned upgrade.
 
 ## Build images
 

@@ -12,8 +12,8 @@ All notable changes to European Tech Opportunities 2027 are documented in this f
 
 ### Changed
 
-- Update Python, website, Actions, and Docker dependencies; align uv on `0.13.13` and Bun on `1.4.5` in CI, package metadata, and images, and retain TypeScript `5.9.3` until compiler-API consumers support TypeScript 7.
-- Refresh SQLAlchemy and certificate-bundle patches, and update the PostCSS override to `8.5.34` so it no longer defeats dependency updates.
+- Update Python, website, Actions, and Docker dependencies; align uv on `0.14.0` and Bun on `1.4.5` in CI, package metadata, and images, and retain TypeScript `5.9.3` until compiler-API consumers support TypeScript 7.
+- Refresh SQLAlchemy, IDNA, and certificate-bundle patches. Align the PostCSS requirement and override on `8.5.35` and verify style tag escaping and source maps for Next.js and Tailwind.
 - Update README traffic figures to 50K+ page views, 10K+ users, and 20K+ visits across all six languages.
 - Make default Compose pipeline startup show help instead of upgrading SQLite; migrations remain explicit maintenance commands.
 - Run scheduled full updates every three UTC days with a fixed cadence across month boundaries; retain additional manual updates for busy hiring periods and keep source-access safeguards unchanged.
@@ -22,6 +22,7 @@ All notable changes to European Tech Opportunities 2027 are documented in this f
 
 ### Fixed
 
+- Restore Docker builds with digest-pinned Python `3.15.3` and Node.js `26.15.1` images that include the Debian security fixes and no longer require unavailable versions of `login.defs` and `passwd`.
 - Reject timestamps whose UTC conversion overflows with normal validation errors instead of unhandled exceptions; invalid manual batches leave SQLite unchanged.
 - Check Dependency Review's official action identity and full immutable SHA without hardcoding a release in its regression test, allowing dependency updates while retaining mandatory security checks.
 - Separate mandatory Playwright system dependency installation from bounded browser-download retries so a timed-out sudo-owned APT process cannot block later attempts.
@@ -57,6 +58,8 @@ All notable changes to European Tech Opportunities 2027 are documented in this f
 
 ### Security
 
+- Require PyYAML `6.0.5` or newer for bounded integer parsing, patch `urllib3` in the documentation toolchain, and update all three `semver` release lines in the website lockfile.
+- Update CodeQL to `4.39.7` for credential handling fixes and refresh the digest-pinned Syft and Trivy scanners without changing the vulnerability gate.
 - Patch minimatch shared-cache poisoning and remove Lighthouse CLI's obsolete `rimraf`/`glob` chain through a scoped Chrome launcher update, preserving Node.js 22.13 compatibility and bounded consumer regressions.
 - Pin Debian `libc6` and `libc-bin` to `2.41-12+deb13u6` in both production images to fix CVE-2026-136270 without weakening vulnerability checks.
 - Apply available Debian glibc, shadow, and XZ security fixes in both production images, including lower-severity findings outside the high/critical CI gate.
@@ -64,7 +67,7 @@ All notable changes to European Tech Opportunities 2027 are documented in this f
 - Patch Windows batch-argument injection in `cross-spawn`, automatic-pong memory exhaustion in both `ws` release lines, and minimatch wildcard compilation and literal escaping; keep brace expansion compatible with each consumer.
 - Reject trailing-dot LinkedIn aliases and raw URL whitespace/controls before transport, preventing split pacing budgets and disagreements between URL parsers.
 - Pin Debian `libzstd1` to `1.5.7+dfsg-1+deb13u1` in both production images to fix CVE-2026-124851 without suppressing vulnerability scans.
-- Upgrade Next.js and its ESLint configuration to `16.4.6` for remote-code-execution, denial-of-service, cache-isolation, response-injection, cookie-disclosure, and SVG fixes; patch Lighthouse's `basic-ftp` to `6.2.4` for MLSD parsing and control-character errors.
+- Upgrade Next.js and its ESLint configuration to `16.5.2` for server action, routing, and image optimization security fixes; patch Lighthouse's `basic-ftp` to `6.2.4` for MLSD parsing and control-character errors.
 - Patch development-tool URI and query serialization dependencies and scope patched `minimatch` to TypeScript-ESLint, preserving legacy consumers and the pinned CI toolchain.
 - Exclude complete local report and state directories from container build contexts, including non-database manifests and prepared research batches.
 - Pin patched Debian APT (`3.0.4`) and zlib (`1:1.3.dfsg+really1.3.1-1+deb13u1`) in both production images to fix high-severity vulnerabilities blocking Docker CI, without weakening image scans.
