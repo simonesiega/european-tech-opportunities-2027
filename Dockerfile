@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
 
 # Pin every external build image by digest to keep supply-chain inputs reproducible.
-FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM python:3.15.2-slim-trixie@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928 AS opportunities
+FROM python:3.15.3-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS opportunities
 
 COPY --from=uv /uv /uvx /usr/local/bin/
 
@@ -14,27 +14,6 @@ ENV PYTHONUNBUFFERED=1 \
     UV_NO_CACHE=1
 
 WORKDIR /app
-
-# Apply security fixes not yet included in the pinned base image.
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends --only-upgrade \
-        apt=3.0.4 \
-        gzip=1.13-1+deb13u1 \
-        libapt-pkg7.0=3.0.4 \
-        libc-bin=2.41-12+deb13u6 \
-        libc6=2.41-12+deb13u6 \
-        liblzma5=5.8.1-1+deb13u2 \
-        libpcre2-8-0=10.46-1~deb13u3 \
-        libsqlite3-0=3.46.1-7+deb13u2 \
-        libssl3t64=3.5.10-1~deb13u1 \
-        libzstd1=1.5.7+dfsg-1+deb13u1 \
-        login.defs=1:4.17.4-2+deb13u1 \
-        openssl=3.5.10-1~deb13u1 \
-        openssl-provider-legacy=3.5.10-1~deb13u1 \
-        passwd=1:4.17.4-2+deb13u1 \
-        perl-base=5.40.1-6+deb13u1 \
-        zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
-    && rm -rf /var/lib/apt/lists/*
 
 # Cache Python dependencies independently from application source.
 COPY pyproject.toml uv.lock README.md LICENSE ./
@@ -73,7 +52,7 @@ COPY site/package.json site/bun.lock ./
 RUN bun install --frozen-lockfile
 
 
-FROM node:26-alpine@sha256:ef24c5053d50fdc3e4e56eb4e7ddb7861874ab0fdc797046ba897581deb8e868 AS site-builder
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS site-builder
 WORKDIR /app/site
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG SITE_URL=https://techopportunities.eu
@@ -85,7 +64,7 @@ COPY src/opportunities/normalization/geography.json /app/src/opportunities/norma
 RUN bun run build
 
 
-FROM node:26-trixie-slim@sha256:14bf3eac4bf209d906d3c41256597d3ab1f926b2e93a79e9bdfe1efd32454239 AS site
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS site
 WORKDIR /app
 
 ENV NODE_ENV=production \
@@ -97,27 +76,8 @@ ENV NODE_ENV=production \
     OPPORTUNITIES_PUBLIC_EXPORT_DIR=/app/data/exports \
     OPPORTUNITIES_SCHEMA_PATH=/app/schemas/opportunities-v1.schema.json
 
-# Apply security fixes not yet included in the pinned base image.
 # The standalone server does not need npm.
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends --only-upgrade \
-        apt=3.0.4 \
-        gzip=1.13-1+deb13u1 \
-        libapt-pkg7.0=3.0.4 \
-        libc-bin=2.41-12+deb13u6 \
-        libc6=2.41-12+deb13u6 \
-        liblzma5=5.8.1-1+deb13u2 \
-        libpcre2-8-0=10.46-1~deb13u3 \
-        libsqlite3-0=3.46.1-7+deb13u2 \
-        libssl3t64=3.5.10-1~deb13u1 \
-        libzstd1=1.5.7+dfsg-1+deb13u1 \
-        login.defs=1:4.17.4-2+deb13u1 \
-        openssl-provider-legacy=3.5.10-1~deb13u1 \
-        passwd=1:4.17.4-2+deb13u1 \
-        perl-base=5.40.1-6+deb13u1 \
-        zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
-    && rm -rf /var/lib/apt/lists/* \
-    && rm -rf /usr/local/lib/node_modules/npm \
+RUN rm -rf /usr/local/lib/node_modules/npm \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx \
     && groupadd --system --gid 10001 nodejs \
     && useradd --system --uid 10001 --gid nodejs --home-dir /app --no-create-home nextjs \
