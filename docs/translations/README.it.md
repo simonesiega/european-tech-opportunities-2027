@@ -26,12 +26,12 @@
 
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
-  <strong>Ultima raccolta completata con successo: 29 novembre 2026 alle 15:05 UTC</strong><br>
+  <strong>Ultima raccolta completata con successo: 24 dicembre 2026 alle 01:32 UTC</strong><br>
   <img src="https://img.shields.io/badge/Offerte%20attive-710-2563eb?style=for-the-badge" alt="Offerte attive: 710" />
   <img src="https://img.shields.io/badge/Tirocini-380-16a34a?style=for-the-badge" alt="Tirocini: 380" />
   <img src="https://img.shields.io/badge/New%20Grad-330-9333ea?style=for-the-badge" alt="Posizioni New Grad: 330" />
 </p>
-<!-- Public directory state v1 sha256: 1c8a45ea755e95785488116338ff0525034c162f92abbd8fa1a0f35be75f957d -->
+<!-- Public directory state v1 sha256: 2d342c1384fd9d2afbaa3459be55671afdd51547a760f0a7a5e1e28e0010c1bc -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Perché questo progetto?
@@ -58,7 +58,7 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 
 <!-- BEGIN OPPORTUNITIES -->
 **Offerte aperte:** 710 (Tirocini: 380 · New Grad: 330)<br>
-**Ultima raccolta completata con successo:** 29 novembre 2026 alle 15:05 UTC
+**Ultima raccolta completata con successo:** 24 dicembre 2026 alle 01:32 UTC
 
 Consulta e filtra tutte le offerte su **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
