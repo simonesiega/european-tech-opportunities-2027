@@ -26,12 +26,12 @@
 
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
-  <strong>Last successful collection: November 29, 2026 at 15:05 UTC</strong><br>
+  <strong>Last successful collection: December 24, 2026 at 01:32 UTC</strong><br>
   <img src="https://img.shields.io/badge/Total%20opportunities-710-2563eb?style=for-the-badge" alt="Total opportunities: 710" />
   <img src="https://img.shields.io/badge/Internships-380-16a34a?style=for-the-badge" alt="Internships: 380" />
   <img src="https://img.shields.io/badge/New%20Grad-330-9333ea?style=for-the-badge" alt="New Grad opportunities: 330" />
 </p>
-<!-- Public directory state v1 sha256: 1c8a45ea755e95785488116338ff0525034c162f92abbd8fa1a0f35be75f957d -->
+<!-- Public directory state v1 sha256: 2d342c1384fd9d2afbaa3459be55671afdd51547a760f0a7a5e1e28e0010c1bc -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Why this?
@@ -58,7 +58,7 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 
 <!-- BEGIN OPPORTUNITIES -->
 **Open opportunities:** 710 (Internships: 380 · New Grad: 330)<br>
-**Last successful collection:** November 29, 2026 at 15:05 UTC
+**Last successful collection:** December 24, 2026 at 01:32 UTC
 
 Browse and filter the complete directory at **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 

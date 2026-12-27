@@ -26,12 +26,12 @@
 
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
-  <strong>最近一次成功采集：2026 年 11 月 29 日 15:05（UTC）</strong><br>
+  <strong>最近一次成功采集：2026 年 12 月 24 日 01:32（UTC）</strong><br>
   <img src="https://img.shields.io/badge/%E5%9C%A8%E6%8B%9B%E8%81%8C%E4%BD%8D-710-2563eb?style=for-the-badge" alt="在招职位总数：710" />
   <img src="https://img.shields.io/badge/%E5%AE%9E%E4%B9%A0%E5%B2%97%E4%BD%8D-380-16a34a?style=for-the-badge" alt="实习岗位：380" />
   <img src="https://img.shields.io/badge/%E5%BA%94%E5%B1%8A%E7%94%9F%E5%B2%97%E4%BD%8D-330-9333ea?style=for-the-badge" alt="应届生岗位：330" />
 </p>
-<!-- Public directory state v1 sha256: 1c8a45ea755e95785488116338ff0525034c162f92abbd8fa1a0f35be75f957d -->
+<!-- Public directory state v1 sha256: 2d342c1384fd9d2afbaa3459be55671afdd51547a760f0a7a5e1e28e0010c1bc -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## 为什么做这个项目？
@@ -58,7 +58,7 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 
 <!-- BEGIN OPPORTUNITIES -->
 **在招职位：** 710（实习：380 · New Grad：330）<br>
-**最近一次成功采集：** 2026 年 11 月 29 日 15:05（UTC）
+**最近一次成功采集：** 2026 年 12 月 24 日 01:32（UTC）
 
 前往 **[https://techopportunities.eu/](https://techopportunities.eu/)** 浏览和筛选完整的职位目录。
 

@@ -26,12 +26,12 @@
 
 <!-- BEGIN OPPORTUNITY COUNTS -->
 <p align="center">
-  <strong>Letzte erfolgreiche Datenerfassung: 29. November 2026 um 15:05 UTC</strong><br>
+  <strong>Letzte erfolgreiche Datenerfassung: 24. Dezember 2026 um 01:32 UTC</strong><br>
   <img src="https://img.shields.io/badge/Offene%20Stellen-710-2563eb?style=for-the-badge" alt="Offene Stellen: 710" />
   <img src="https://img.shields.io/badge/Praktika-380-16a34a?style=for-the-badge" alt="Praktika: 380" />
   <img src="https://img.shields.io/badge/New%20Grad-330-9333ea?style=for-the-badge" alt="New-Grad-Stellen: 330" />
 </p>
-<!-- Public directory state v1 sha256: 1c8a45ea755e95785488116338ff0525034c162f92abbd8fa1a0f35be75f957d -->
+<!-- Public directory state v1 sha256: 2d342c1384fd9d2afbaa3459be55671afdd51547a760f0a7a5e1e28e0010c1bc -->
 <!-- END OPPORTUNITY COUNTS -->
 
 ## Warum dieses Projekt?
@@ -58,7 +58,7 @@ https://github.com/user-attachments/assets/c55e9172-0b2b-4dde-92b8-84428f72cdce
 
 <!-- BEGIN OPPORTUNITIES -->
 **Offene Stellen:** 710 (Praktika: 380 · New Grad: 330)<br>
-**Letzte erfolgreiche Datenerfassung:** 29. November 2026 um 15:05 UTC
+**Letzte erfolgreiche Datenerfassung:** 24. Dezember 2026 um 01:32 UTC
 
 Alle Stellenangebote findest du mit Such- und Filtermöglichkeiten unter **[https://techopportunities.eu/](https://techopportunities.eu/)**.
 
